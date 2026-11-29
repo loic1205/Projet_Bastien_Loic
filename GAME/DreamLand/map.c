@@ -33,7 +33,7 @@ Rituel rituel[4];
 sfTexture* texPortal;
 sfSprite* spPortal;
 sfIntRect irectPortal = {10, 10, 100, 100};
-sfVector2f posGate = { 100.0f, 200.0f };
+sfVector2f posGate = { 1780.0f, 20.0f };
 sfRectangleShape* hb_portalRect;
 
 sfEvent event;
@@ -42,7 +42,7 @@ sfEvent event;
 extern KeyItems keys[4];
 increment = false;
 
-//texte si le joueur n'a pas toute les clee et essaie de prendre le portail
+//texte si le joueur n'a pas toute les clées et essaie de prendre le portail
 sfFont* font;
 sfText* textNoEnd;
 bool showNoEndText;
@@ -586,10 +586,9 @@ bool collisionMapPlayer(sfFloatRect _sprite, Direction _direction, sfVector2f _v
 	// Si la ou les case(s) est une case non traversable ( entre 3 et 39 )
 	for (int l = 0; l < NB_LAYERS; l++)
 	{
-		if (map[l][nextPosInTab.y][nextPosInTab.x] >= 6 && map[l][nextPosInTab.y][nextPosInTab.x] <= 7 || map[l][nextPosInTab2.y][nextPosInTab2.x] >= 6 && map[l][nextPosInTab2.y][nextPosInTab2.x] <= 7
-			|| map[l][nextPosInTab.y][nextPosInTab.x] == 12 && map[l][nextPosInTab.y][nextPosInTab.x] == 12 || map[l][nextPosInTab2.y][nextPosInTab2.x] == 12 && map[l][nextPosInTab2.y][nextPosInTab2.x] == 12
-			|| map[l][nextPosInTab.y][nextPosInTab.x] >= 14 && map[l][nextPosInTab.y][nextPosInTab.x] <= 15 || map[l][nextPosInTab2.y][nextPosInTab2.x] >= 14 && map[l][nextPosInTab2.y][nextPosInTab2.x] <= 15
-			|| map[l][nextPosInTab.y][nextPosInTab.x] >= 22 && map[l][nextPosInTab.y][nextPosInTab.x] <= 23 || map[l][nextPosInTab2.y][nextPosInTab2.x] >= 22 && map[l][nextPosInTab2.y][nextPosInTab2.x] <= 23
+		if (map[l][nextPosInTab.y][nextPosInTab.x] >= 3 && map[l][nextPosInTab.y][nextPosInTab.x] <= 7 || map[l][nextPosInTab2.y][nextPosInTab2.x] >= 3 && map[l][nextPosInTab2.y][nextPosInTab2.x] <= 7
+			|| map[l][nextPosInTab.y][nextPosInTab.x] >= 11 && map[l][nextPosInTab.y][nextPosInTab.x] <= 15 || map[l][nextPosInTab2.y][nextPosInTab2.x] >= 11 && map[l][nextPosInTab2.y][nextPosInTab2.x] <= 15
+			|| map[l][nextPosInTab.y][nextPosInTab.x] >= 19 && map[l][nextPosInTab.y][nextPosInTab.x] <= 23 || map[l][nextPosInTab2.y][nextPosInTab2.x] >= 19 && map[l][nextPosInTab2.y][nextPosInTab2.x] <= 23
 			|| map[l][nextPosInTab.y][nextPosInTab.x] >= 30 && map[l][nextPosInTab.y][nextPosInTab.x] <= 32 || map[l][nextPosInTab2.y][nextPosInTab2.x] >= 30 && map[l][nextPosInTab2.y][nextPosInTab2.x] <= 32
 			|| map[l][nextPosInTab.y][nextPosInTab.x] >= 38 && map[l][nextPosInTab.y][nextPosInTab.x] <= 39 || map[l][nextPosInTab2.y][nextPosInTab2.x] >= 38 && map[l][nextPosInTab2.y][nextPosInTab2.x] <= 39)
 		{

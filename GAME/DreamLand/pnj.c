@@ -135,7 +135,7 @@ void displayPNJ(sfRenderWindow* _window)
 		int shown = (int)(typeTimer * TYPE_SPEED);
 		if (shown > total) shown = total;
 
-		memcpy(buffer, lines[dialog], shown); //  memcpy( copy, array, length )
+		memcpy(buffer, lines[dialog], shown); // copie n caractères de lines[dialog] dans Buffer. si la copie correspond a Buffer, renvoie le caractère pointer par Buffer.
 		buffer[shown] = '\0';
 
 		sfText_setString(text, buffer);
