@@ -24,7 +24,7 @@ int main()
 	posEditorView = (sfVector2f){ (MAP_WIDTH * TILE_SIZE) / 2, (MAP_HEIGHT * TILE_SIZE) / 2 };
 	sfxSound = true;
 	musicSound = true;
-	debugMode = false; // true affiche les hitbox
+	debugMode = true; // true affiche les hitbox
 	state = MENU;
 
 
