@@ -222,7 +222,8 @@ void updateMap(sfRenderWindow* _window)
 			{
 				if (abs(sfSprite_getPosition(rituel[i].sprite).x+32 - position.x) <= 20 && abs(sfSprite_getPosition(rituel[i].sprite).y+32 - position.y) <= 20 && !rituel[i].isPickedUp)
 				{
-					sfSound_play(rituel_sfx);
+					if(sfxSound)
+						sfSound_play(rituel_sfx);
 					increment = true;
 					rituel[i].isPickedUp = true;
 					sfSprite_setTexture(rituel[i].sprite, rituelTextureLight, NULL);
@@ -241,7 +242,8 @@ void updateMap(sfRenderWindow* _window)
 			{
 				if (keys[3].hasItem)
 				{
-					sfSound_play(last_rituel_sfx);
+					if (sfxSound)
+						sfSound_play(last_rituel_sfx);
 					state = END; // affiche l'écran de fin du jeu
 				}
 				else
