@@ -243,6 +243,12 @@ void updatePlayer()
 		sfSprite_setPosition(spPlayer, position);
 		playerfrect = sfSprite_getGlobalBounds(spPlayer);
 	}
+
+	if (collisionPlayer_Sprite(hb_boss, hb_Player, HAUT, velocity) || collisionPlayer_Sprite(hb_boss, hb_Player, BAS, velocity) || collisionPlayer_Sprite(hb_boss, hb_Player, GAUCHE, velocity) || collisionPlayer_Sprite(hb_boss, hb_Player, DROITE, velocity))
+		state = DEATH;
+
+	
+
 }
 
 
@@ -253,7 +259,14 @@ void displayPlayer(sfRenderWindow* _window)
 	sfRenderWindow_drawSprite(_window, spPlayer, NULL);
 	if (debugMode)
 		sfRenderWindow_drawRectangleShape(_window, hbPlayerRect, NULL);
+
+	if (state == DEATH)
+	{
+		displayDeathScreen(_window);
+	}
 }
+
+
 
 void destroyPLayer()
 {

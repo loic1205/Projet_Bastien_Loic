@@ -122,9 +122,9 @@ sfRectangleShape* rectangleSM;
 sfText* endingText;
 
 
+//inits de la mort
 
-// inits des musique
-
+sfText* deathText;
 
 
 
@@ -313,69 +313,87 @@ void initMenu()
 	sfText_setString(endingText, "Merci d avoir jouer a BLOODY BLOODLINE\n\n   ceci est la fin de la version alpha\n\n\n\n				CREDIT\n	_______________________________\n\n			Developer par:\n		-Begue Loic\n		-Bourret Colomban Bastien");
 	sfText_setPosition(endingText, (sfVector2f){350, 100});
 
+	//inits death
+	deathText = sfText_create(font);
+	sfText_setString(deathText, "\n\n\n\n\n		   DRACULA VOUS A ATTRAPE\n\n  VOUS AVEZ ECHOUE A CONTRECARRER SES PLANS");
+	sfText_setPosition(deathText, (sfVector2f) { 250, 100 });
+
 }
 
 
 
 void updateMenu(sfRenderWindow* _window)
 {
-	
-
 	sfVector2i mousePos = sfMouse_getPosition(_window);
-
 	butonPressedTimer += getDeltaTime();
+	
+	if (state == MENU) {
 
-	sfText_setOutlineThickness(playText, 0);
-	sfText_setOutlineThickness(editorText, 0);
-	sfText_setOutlineThickness(quitterText, 0);
+		sfText_setOutlineThickness(playText, 0);
+		sfText_setOutlineThickness(editorText, 0);
+		sfText_setOutlineThickness(quitterText, 0);
 
 
-	if (mousePos.x > 385 && mousePos.x < 528 && mousePos.y > 193 && mousePos.y < 256)
-	{
-		sfText_setOutlineThickness(playText, 15);
-		if (sfMouse_isButtonPressed(sfMouseLeft) && butonPressedTimer > 0.2f)
+		if (mousePos.x > 385 && mousePos.x < 528 && mousePos.y > 193 && mousePos.y < 256)
 		{
-			butonPressedTimer = 0.0f;
-			state = GAME;
+			sfText_setOutlineThickness(playText, 15);
+			if (sfMouse_isButtonPressed(sfMouseLeft) && butonPressedTimer > 0.2f)
+			{
+				butonPressedTimer = 0.0f;
+				state = GAME;
+			}
+		}
+
+		if (mousePos.x > 385 && mousePos.x < 528 && mousePos.y > 289 && mousePos.y < 352)
+		{
+			sfText_setOutlineThickness(editorText, 15);
+			if (sfMouse_isButtonPressed(sfMouseLeft) && butonPressedTimer > 0.2f)
+			{
+				butonPressedTimer = 0.0f;
+				state = EDITOR;
+			}
+		}
+
+		if (mousePos.x > 385 && mousePos.x < 528 && mousePos.y > 385 && mousePos.y < 448)
+		{
+			sfText_setOutlineThickness(quitterText, 15);
+			if (sfMouse_isButtonPressed(sfMouseLeft) && butonPressedTimer > 0.2f)
+			{
+				butonPressedTimer = 0.0f;
+				sfRenderWindow_close(_window);
+			}
+		}
+
+		if (mousePos.x > 890 && mousePos.x < 938 && mousePos.y > 415 && mousePos.y < 462)
+		{
+			sfSprite_setTexture(spSettingsButton, texSettingsButtonPressed, NULL);
+			sfSprite_setTextureRect(spSettingsButton, (sfIntRect) { 0, 0, 32, 32 });
+			if (sfMouse_isButtonPressed(sfMouseLeft) && butonPressedTimer > 0.2f)
+			{
+				butonPressedTimer = 0.0f;
+				state = SETTINGS;
+			}
+		}
+		else
+		{
+			sfSprite_setTexture(spSettingsButton, texMenuBackground, NULL);
+			sfSprite_setTextureRect(spSettingsButton, irectSettingsButton);
 		}
 	}
 
-	if (mousePos.x > 385 && mousePos.x < 528 && mousePos.y > 289 && mousePos.y < 352)
+
+	if (state == DEATH)
 	{
-		sfText_setOutlineThickness(editorText, 15);
-		if(sfMouse_isButtonPressed(sfMouseLeft) && butonPressedTimer > 0.2f)
+		sfSprite_setPosition(spMenuButtonPM, (sfVector2f) { 547, 445 });
+		sfText_setPosition(textMenuButtonPM, (sfVector2f) { 597, 452 });
+
+		if (mousePos.x > 547 && mousePos.x < 719 && mousePos.y > 445 && mousePos.y < 510 && sfMouse_isButtonPressed(sfMouseLeft) && butonPressedTimer > 0.2f)
 		{
 			butonPressedTimer = 0.0f;
-			state = EDITOR;
+			state = MENU;
+			reset = true;
 		}
 	}
-
-	if (mousePos.x > 385 && mousePos.x < 528 && mousePos.y > 385 && mousePos.y < 448)
-	{
-		sfText_setOutlineThickness(quitterText, 15);
-		if (sfMouse_isButtonPressed(sfMouseLeft) && butonPressedTimer > 0.2f)
-		{
-			butonPressedTimer = 0.0f;
-			sfRenderWindow_close(_window);
-		}
-	}
-
-	if (mousePos.x > 890 && mousePos.x < 938 && mousePos.y > 415 && mousePos.y < 462)
-	{
-		sfSprite_setTexture(spSettingsButton, texSettingsButtonPressed, NULL);
-		sfSprite_setTextureRect(spSettingsButton, (sfIntRect){0, 0, 32, 32});
-		if(sfMouse_isButtonPressed(sfMouseLeft) && butonPressedTimer > 0.2f)
-		{
-			butonPressedTimer = 0.0f;
-			state = SETTINGS;
-		}
-	}
-	else
-	{
-		sfSprite_setTexture(spSettingsButton, texMenuBackground, NULL);
-		sfSprite_setTextureRect(spSettingsButton, irectSettingsButton);
-	}
-
 	
 }
 
@@ -415,6 +433,9 @@ void updatePauseMenu(sfRenderWindow* _window)
 		butonPressedTimer = 0.0f;
 		sfRenderWindow_close(_window);
 	}
+
+	
+
 
 
 
@@ -738,6 +759,8 @@ void displayMenu(sfRenderWindow* _window)
 			}
 
 		}
+		sfSprite_setPosition(spMenuButtonPM, (sfVector2f) { 547, 345 });
+		sfText_setPosition(textMenuButtonPM, (sfVector2f) { 597, 352 });
 
 		sfRenderWindow_drawSprite(_window, spPlayButtonPM, NULL);
 		sfRenderWindow_drawText(_window, textPlayButtonPM, NULL);
@@ -762,5 +785,14 @@ void displayEnd(sfRenderWindow* _window)
 }
 
 
+void displayDeathScreen(sfRenderWindow* _window)
+{
 
+	sfRenderWindow_drawSprite(_window, spBackground_MenuWindow, NULL);
+	sfRenderWindow_drawText(_window, deathText, NULL);
+
+	sfRenderWindow_drawSprite(_window, spMenuButtonPM, NULL);
+	sfRenderWindow_drawText(_window, textMenuButtonPM, NULL);
+
+}
 

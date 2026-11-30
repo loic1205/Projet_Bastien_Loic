@@ -9,7 +9,7 @@ sfSprite* spBoss;
 sfIntRect irectBoss = { 0, 0, 64, 64 };
 sfRectangleShape* hbBossRect;
 sfVector2f velocityBoss = { 50.0f, 50.0f };
-sfFloatRect zoneAgroBoss = { 50, 50, 200, 200 };
+sfFloatRect zoneAgroBoss = { 0, 0, 2500, 1200 };
 sfRectangleShape* hbZonAgroBossRect;
 
 
@@ -21,18 +21,14 @@ int bossAnimLenght = 0;
 
 bool bossHasMoved = false;
 bool boss_attack = false;
-
+s
 float bossTimer = 0.0f;
 
 
 void initsMob()
 {
 
-
-
-
-
-	positionBoss = (sfVector2f){ 80.0f, 80.0f };
+	positionBoss = (sfVector2f){ 1800.f, 520.0f };
 	texBoss_idle = sfTexture_createFromFile(TEXTURE_PATH"tilesetMob/Vampires_Boss_Idle.png", NULL);
 	texBoss_attack = sfTexture_createFromFile(TEXTURE_PATH"tilesetMob/Vampires_Boss_Attack.png", NULL);
 	texBoss_walk = sfTexture_createFromFile(TEXTURE_PATH"tilesetMob/Vampires_Boss_Walk.png", NULL);
@@ -84,7 +80,7 @@ void updateMob()
 
 			// déplacement vers le haut
 
-			if (positionBoss.y >= position.y - 20 && positionBoss.y > zoneAgroBoss.position.y && !boss_attack && !collisionPlayer_Sprite(hb_boss, hb_pnj, HAUT, velocityBoss) && !collisionPlayer_Sprite(hb_boss, hb_portal, HAUT, velocityBoss))
+			if (positionBoss.y >= position.y && positionBoss.y > zoneAgroBoss.position.y && !boss_attack && !collisionPlayer_Sprite(hb_boss, hb_pnj, HAUT, velocityBoss) && !collisionPlayer_Sprite(hb_boss, hb_portal, HAUT, velocityBoss))
 			{
 				if (!collisionMapPlayer(bossfrect, HAUT, velocityBoss))
 				{
@@ -98,7 +94,7 @@ void updateMob()
 
 			// déplacement vers le bas
 
-			if (positionBoss.y <= position.y + 20 && positionBoss.y < zoneAgroBoss.position.y + zoneAgroBoss.size.y && positionBoss.y < zoneAgroBoss.size.y + zoneAgroBoss.position.y && !boss_attack && !collisionPlayer_Sprite(hb_boss, hb_pnj, BAS, velocityBoss) && !collisionPlayer_Sprite(hb_boss, hb_portal, BAS, velocityBoss))
+			if (positionBoss.y <= position.y && positionBoss.y < zoneAgroBoss.position.y + zoneAgroBoss.size.y && positionBoss.y < zoneAgroBoss.size.y + zoneAgroBoss.position.y && !boss_attack && !collisionPlayer_Sprite(hb_boss, hb_pnj, BAS, velocityBoss) && !collisionPlayer_Sprite(hb_boss, hb_portal, BAS, velocityBoss))
 			{
 				if (!collisionMapPlayer(bossfrect, BAS, velocityBoss))
 				{
@@ -112,7 +108,7 @@ void updateMob()
 
 			// déplacement vers la gauche
 
-			if (positionBoss.x >= position.x - 20 && positionBoss.x > zoneAgroBoss.position.x && !boss_attack && !collisionPlayer_Sprite(hb_boss, hb_pnj, GAUCHE, velocityBoss) && !collisionPlayer_Sprite(hb_boss, hb_portal, GAUCHE, velocityBoss))
+			if (positionBoss.x >= position.x && positionBoss.x > zoneAgroBoss.position.x && !boss_attack && !collisionPlayer_Sprite(hb_boss, hb_pnj, GAUCHE, velocityBoss) && !collisionPlayer_Sprite(hb_boss, hb_portal, GAUCHE, velocityBoss))
 			{
 				if (!collisionMapPlayer(bossfrect, GAUCHE, velocityBoss))
 				{
@@ -126,7 +122,7 @@ void updateMob()
 
 			// déplacement vers la droite
 
-			if (positionBoss.x <= position.x + 20 && positionBoss.x < zoneAgroBoss.position.x + zoneAgroBoss.size.x && !boss_attack && !collisionPlayer_Sprite(hb_boss, hb_pnj, DROITE, velocityBoss) && !collisionPlayer_Sprite(hb_boss, hb_portal, DROITE, velocityBoss))
+			if (positionBoss.x <= position.x && positionBoss.x < zoneAgroBoss.position.x + zoneAgroBoss.size.x && !boss_attack && !collisionPlayer_Sprite(hb_boss, hb_pnj, DROITE, velocityBoss) && !collisionPlayer_Sprite(hb_boss, hb_portal, DROITE, velocityBoss))
 			{
 				if (!collisionMapPlayer(bossfrect, DROITE, velocityBoss))
 				{
