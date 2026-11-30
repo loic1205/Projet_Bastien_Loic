@@ -28,6 +28,9 @@ extern sfVector2f posGate;
 
 sfRectangleShape* hb_attackPlayer;
 
+sfSoundBuffer* playerAttackBuffer; // initialise le son de l'attaque du joueur
+sfSound* playerAttack_sfx;
+
 void initPlayer()
 {
 	position = (sfVector2f){ 50.0f, 50.0f };
@@ -37,12 +40,15 @@ void initPlayer()
 	sfRectangleShape_setOutlineColor(hbPlayerRect, sfRed);
 	sfRectangleShape_setOutlineThickness(hbPlayerRect, 0.5f);
 
-	irectPlayerAttack = (sfFloatRect){-1.0f,-1.0f,30.0f,30.0f }; // position + taille hb_attackPlayer
+	sfVector2f posAttackPlayer = position;
+	irectPlayerAttack = (sfFloatRect){posAttackPlayer.x,posAttackPlayer.y,30.0f,30.0f }; // position + taille hb_attackPlayer
 	hb_attackPlayer = sfRectangleShape_create();
 	sfRectangleShape_setSize(hb_attackPlayer, irectPlayerAttack.size); // taille hitbox attack
 	sfRectangleShape_setFillColor(hb_attackPlayer, sfTransparent);
 	sfRectangleShape_setOutlineColor(hb_attackPlayer, sfRed);
 	sfRectangleShape_setOutlineThickness(hb_attackPlayer, 0.5f);
+	playerAttackBuffer = sfSoundBuffer_createFromFile(SOUND_PATH"SFX/player_attack.mp3"); // initialise le son de l'attaque du joueur
+	playerAttack_sfx = sfSound_create(playerAttackBuffer);
 
 
 	player_Gmode = false;
@@ -121,6 +127,7 @@ void updatePlayer()
 			}
 			frameY = HAUT;
 			hasMoved = true;
+			// position de la hitbox d'attaque
 			sfVector2f posAttackPlayer = position;
 			posAttackPlayer.x += 16.5f;
 			sfRectangleShape_setPosition(hb_attackPlayer, posAttackPlayer);
@@ -141,6 +148,7 @@ void updatePlayer()
 			}
 			frameY = BAS;
 			hasMoved = true;
+			// position de la hitbox d'attaque
 			sfVector2f posAttackPlayer = position;
 			posAttackPlayer.x += 16.5f;
 			posAttackPlayer.y += 36.5f;
@@ -162,6 +170,7 @@ void updatePlayer()
 			}
 			frameY = GAUCHE;
 			hasMoved = true;
+			// position de la hitbox d'attaque
 			sfVector2f posAttackPlayer = position;
 			posAttackPlayer.y += 17.5f;
 			sfRectangleShape_setPosition(hb_attackPlayer, posAttackPlayer);
@@ -182,6 +191,7 @@ void updatePlayer()
 			}
 			frameY = DROITE;
 			hasMoved = true;
+			// position de la hitbox d'attaque
 			sfVector2f posAttackPlayer = position;
 			posAttackPlayer.x += 33.0f;
 			posAttackPlayer.y += 17.5f;
@@ -192,16 +202,20 @@ void updatePlayer()
 		// bouton d'attaque
 		if (sfMouse_isButtonPressed(sfMouseLeft) && !player_attack && animtime > 0.09f)
 		{
+			// initialise irectPlayer dans la boucle d'attaque pour utiliser les collisions
+			irectPlayerAttack.position = sfRectangleShape_getPosition(hb_attackPlayer);
+			irectPlayerAttack.size = (sfVector2f){ 30.0f, 30.0f };
+
 			frameX = 0;
 			player_attack = true; // permet de laisser l'animation d'attaque sans rester appuyez sur le clic droit de la souris
-			if (collisionPlayer_Sprite(hb_boss, irectPlayerAttack, HAUT, velocity))
+			// test si l'attaque touche le boss
+			if (collisionPlayer_Sprite(hb_boss, irectPlayerAttack, HAUT, velocity)
+				|| collisionPlayer_Sprite(hb_boss, irectPlayerAttack, BAS, velocity)
+				|| collisionPlayer_Sprite(hb_boss, irectPlayerAttack, GAUCHE, velocity)
+				|| collisionPlayer_Sprite(hb_boss, irectPlayerAttack, DROITE, velocity))
 				bossWasHit = true;
-			if (collisionPlayer_Sprite(hb_boss, irectPlayerAttack, BAS, velocity))
-				bossWasHit = true;
-			if (collisionPlayer_Sprite(hb_boss, irectPlayerAttack, GAUCHE, velocity))
-				bossWasHit = true;
-			if (collisionPlayer_Sprite(hb_boss, irectPlayerAttack, DROITE, velocity))
-				bossWasHit = true;
+			if (sfSound_getStatus(playerAttack_sfx) != sfPlaying)
+				sfSound_play(playerAttack_sfx);
 		}
 
 
