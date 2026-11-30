@@ -34,6 +34,7 @@ bool reset;
 typedef enum { BAS, HAUT, GAUCHE, DROITE }Direction;
 typedef enum { MENU, GAME, EDITOR, PAUSE_MENU, SETTINGS, END, DEATH }State;
 State state;
+State previousState;
 FILE* fichier;
 
 
