@@ -3,6 +3,10 @@
   "WorkspaceRootPath": "C:\\Users\\l.begue\\Documents\\GitHub\\Projet_Bastien_Loic\\GAME\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{EB4E12D4-A90D-4484-8C41-E53CC3F04CA5}|DreamLand\\DreamLand.vcxproj|C:\\Users\\l.begue\\Documents\\GitHub\\Projet_Bastien_Loic\\GAME\\DreamLand\\mob.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{EB4E12D4-A90D-4484-8C41-E53CC3F04CA5}|DreamLand\\DreamLand.vcxproj|solutionrelative:DreamLand\\mob.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{EB4E12D4-A90D-4484-8C41-E53CC3F04CA5}|DreamLand\\DreamLand.vcxproj|C:\\Users\\l.begue\\Documents\\GitHub\\Projet_Bastien_Loic\\GAME\\DreamLand\\pnj.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{EB4E12D4-A90D-4484-8C41-E53CC3F04CA5}|DreamLand\\DreamLand.vcxproj|solutionrelative:DreamLand\\pnj.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
@@ -25,10 +29,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{EB4E12D4-A90D-4484-8C41-E53CC3F04CA5}|DreamLand\\DreamLand.vcxproj|C:\\Users\\l.begue\\Documents\\GitHub\\Projet_Bastien_Loic\\GAME\\DreamLand\\player.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{EB4E12D4-A90D-4484-8C41-E53CC3F04CA5}|DreamLand\\DreamLand.vcxproj|solutionrelative:DreamLand\\player.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{EB4E12D4-A90D-4484-8C41-E53CC3F04CA5}|DreamLand\\DreamLand.vcxproj|C:\\Users\\l.begue\\Documents\\GitHub\\Projet_Bastien_Loic\\GAME\\DreamLand\\mob.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{EB4E12D4-A90D-4484-8C41-E53CC3F04CA5}|DreamLand\\DreamLand.vcxproj|solutionrelative:DreamLand\\mob.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{EB4E12D4-A90D-4484-8C41-E53CC3F04CA5}|DreamLand\\DreamLand.vcxproj|C:\\Users\\l.begue\\Documents\\GitHub\\Projet_Bastien_Loic\\GAME\\DreamLand\\music.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
@@ -58,11 +58,11 @@
       "DocumentGroups": [
         {
           "DockedWidth": 271,
-          "SelectedChildIndex": 9,
+          "SelectedChildIndex": 8,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 4,
               "Title": "main.c",
               "DocumentMoniker": "C:\\Users\\l.begue\\Documents\\GitHub\\Projet_Bastien_Loic\\GAME\\DreamLand\\main.c",
               "RelativeDocumentMoniker": "DreamLand\\main.c",
@@ -71,8 +71,7 @@
               "ViewState": "AgIAANIAAAAAAAAAAAAEwOkAAAARAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000423|",
               "WhenOpened": "2026-11-30T07:59:59.423Z",
-              "IsPinned": true,
-              "EditorCaption": ""
+              "IsPinned": true
             },
             {
               "$type": "Bookmark",
@@ -104,7 +103,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 3,
               "Title": "menu.c",
               "DocumentMoniker": "C:\\Users\\l.begue\\Documents\\GitHub\\Projet_Bastien_Loic\\GAME\\DreamLand\\menu.c",
               "RelativeDocumentMoniker": "DreamLand\\menu.c",
@@ -112,12 +111,11 @@
               "RelativeToolTip": "DreamLand\\menu.c",
               "ViewState": "AgIAACMBAAAAAAAAAAAAADsBAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000423|",
-              "WhenOpened": "2026-11-30T08:18:39.906Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-30T08:18:39.906Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 5,
               "Title": "tools.h",
               "DocumentMoniker": "C:\\Users\\l.begue\\Documents\\GitHub\\Projet_Bastien_Loic\\GAME\\DreamLand\\tools.h",
               "RelativeDocumentMoniker": "DreamLand\\tools.h",
@@ -141,7 +139,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 6,
               "Title": "player.c",
               "DocumentMoniker": "C:\\Users\\l.begue\\Documents\\GitHub\\Projet_Bastien_Loic\\GAME\\DreamLand\\player.c",
               "RelativeDocumentMoniker": "DreamLand\\player.c",
@@ -153,32 +151,33 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 0,
               "Title": "mob.c",
               "DocumentMoniker": "C:\\Users\\l.begue\\Documents\\GitHub\\Projet_Bastien_Loic\\GAME\\DreamLand\\mob.c",
               "RelativeDocumentMoniker": "DreamLand\\mob.c",
               "ToolTip": "C:\\Users\\l.begue\\Documents\\GitHub\\Projet_Bastien_Loic\\GAME\\DreamLand\\mob.c",
               "RelativeToolTip": "DreamLand\\mob.c",
-              "ViewState": "AgIAACoAAAAAAAAAAAAEwDkAAAABAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAlAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000423|",
-              "WhenOpened": "2026-11-30T07:59:48.577Z"
+              "WhenOpened": "2026-11-30T07:59:48.577Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
               "Title": "pnj.c",
               "DocumentMoniker": "C:\\Users\\l.begue\\Documents\\GitHub\\Projet_Bastien_Loic\\GAME\\DreamLand\\pnj.c",
               "RelativeDocumentMoniker": "DreamLand\\pnj.c",
-              "ToolTip": "C:\\Users\\l.begue\\Documents\\GitHub\\Projet_Bastien_Loic\\GAME\\DreamLand\\pnj.c*",
-              "RelativeToolTip": "DreamLand\\pnj.c*",
-              "ViewState": "AgIAAFEAAAAAAAAAAAAAAHEAAAAeAAAAAAAAAA==",
+              "ToolTip": "C:\\Users\\l.begue\\Documents\\GitHub\\Projet_Bastien_Loic\\GAME\\DreamLand\\pnj.c",
+              "RelativeToolTip": "DreamLand\\pnj.c",
+              "ViewState": "AgIAAF0AAAAAAAAAAAAAAHEAAAAeAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000423|",
               "WhenOpened": "2026-11-26T16:16:39.671Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "map.c",
               "DocumentMoniker": "C:\\Users\\l.begue\\Documents\\GitHub\\Projet_Bastien_Loic\\GAME\\DreamLand\\map.c",
               "RelativeDocumentMoniker": "DreamLand\\map.c",
@@ -186,8 +185,7 @@
               "RelativeToolTip": "DreamLand\\map.c",
               "ViewState": "AgIAAEQAAAAAAAAAAAAEwCcAAAANAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000423|",
-              "WhenOpened": "2026-11-25T10:47:05.86Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-25T10:47:05.86Z"
             },
             {
               "$type": "Document",
