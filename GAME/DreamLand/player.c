@@ -244,7 +244,7 @@ void updatePlayer()
 		playerfrect = sfSprite_getGlobalBounds(spPlayer);
 	}
 
-	if (collisionPlayer_Sprite(hb_boss, hb_Player, HAUT, velocity) || collisionPlayer_Sprite(hb_boss, hb_Player, BAS, velocity) || collisionPlayer_Sprite(hb_boss, hb_Player, GAUCHE, velocity) || collisionPlayer_Sprite(hb_boss, hb_Player, DROITE, velocity))
+	if (!player_Gmode && (collisionPlayer_Sprite(hb_boss, hb_Player, HAUT, velocity) || collisionPlayer_Sprite(hb_boss, hb_Player, BAS, velocity) || collisionPlayer_Sprite(hb_boss, hb_Player, GAUCHE, velocity) || collisionPlayer_Sprite(hb_boss, hb_Player, DROITE, velocity)))
 		state = DEATH;
 
 	

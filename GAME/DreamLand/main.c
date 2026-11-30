@@ -107,7 +107,9 @@ int main()
 		updateMap(window);
 		if (state == GAME)
 		{
-			updateMob();
+			if(!player_Gmode)
+				updateMob();
+
 			updatePlayer();
 		}
 		if(!player_Gmode)
@@ -180,10 +182,18 @@ int main()
 			sfView_setCenter(view, posView);
 			sfRenderWindow_setView(window, view);
 			displayMap(window);
+
+			for (int i = 0; i < 4; i++)
+				sfRenderWindow_drawSprite(window, rituel[i].sprite, NULL);
+
 			displayMob(window);
 			if (position.y > posGate.y)
 			{
 				sfRenderWindow_drawSprite(window, spPortal, NULL);
+				if (showNoEndText)
+				{
+					sfRenderWindow_drawText(window, textNoEnd, NULL);
+				}
 				if (debugMode)
 					sfRenderWindow_drawRectangleShape(window, hb_portalRect, NULL);
 
@@ -223,6 +233,7 @@ int main()
 
 			//View minimap
 			sfView_setCenter(view, posViewMinimap);
+
 			sfRenderWindow_setView(window, viewMinimap);
 			sfRenderWindow_drawRectangleShape(window, Minimap_bg, NULL);
 			displayMap(window);

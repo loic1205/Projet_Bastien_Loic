@@ -22,16 +22,10 @@ sfTexture* rituelTextureDark;
 sfTexture* rituelTextureLight;
 size_t compteur=0;
 
-typedef struct Rituel Rituel;
-struct Rituel {
-	sfSprite* sprite;
-	bool isPickedUp;
-};
-Rituel rituel[4];
+
 
 //texture portail
 sfTexture* texPortal;
-sfSprite* spPortal;
 sfIntRect irectPortal = {10, 10, 100, 100};
 sfVector2f posGate = { 1780.0f, 20.0f };
 sfRectangleShape* hb_portalRect;
@@ -44,8 +38,6 @@ increment = false;
 
 //texte si le joueur n'a pas toute les clées et essaie de prendre le portail
 sfFont* font;
-sfText* textNoEnd;
-bool showNoEndText;
 float timerText;
 
 float keyTimer = 0.0f;
@@ -518,16 +510,9 @@ void displayMap(sfRenderWindow* _window)
 	}
 
 	
-	sfRenderWindow_drawSprite(_window, spPortal, NULL);
 
-	for(int i = 0; i<4; i++)
-		sfRenderWindow_drawSprite(_window, rituel[i].sprite, NULL);
 
-	if (showNoEndText)
-	{
-		sfRenderWindow_drawText(_window, textNoEnd, NULL);
-	}
-
+	
 
 	/////////////////////////////////////////////////////
 	////                                             ////

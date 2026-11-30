@@ -36,6 +36,18 @@ typedef enum { MENU, GAME, EDITOR, PAUSE_MENU, SETTINGS, END, DEATH }State;
 State state;
 FILE* fichier;
 
+
+typedef struct Rituel Rituel;
+struct Rituel {
+	sfSprite* sprite;
+	bool isPickedUp;
+};
+Rituel rituel[4];
+sfSprite* spPortal;
+
+sfText* textNoEnd;
+bool showNoEndText;
+
 sfView* editorView;
 sfVector2f posView;
 sfVector2f posEditorView;
