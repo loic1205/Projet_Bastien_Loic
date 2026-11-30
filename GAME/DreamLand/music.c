@@ -80,6 +80,10 @@ void updateMusic()
 
 			break;
 
+		case DEATH:
+
+			break;
+
 		default:
 			printf("Erreur state dans music.c\n");
 	}

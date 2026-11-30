@@ -20,8 +20,9 @@ int main()
 	sfEvent event;
 	posEditorView = (sfVector2f){ (MAP_WIDTH * TILE_SIZE) / 2, (MAP_HEIGHT * TILE_SIZE) / 2 };
 	sfxSound = true;
-	musicSound = false;
-	debugMode = true; // true affiche les hitbox
+	musicSound = true;
+	debugMode = false; // true affiche les hitbox
+	state = MENU;
 
 
 	initTools();
@@ -33,7 +34,6 @@ int main()
 	initsItems();
 	initsMob();
 
-	state = GAME;
 
 
 	//////////////////////////
@@ -80,6 +80,21 @@ int main()
 		//		  Update		//
 		//////////////////////////
 
+
+
+		if (reset) 
+		{
+			initTools();
+			initPlayer();
+			initMap();
+			initPNJ();
+			initMenu();
+			initMusic();
+			initsItems();
+			initsMob();
+			reset = false;
+		}
+
 		if (clock >= 0.2f && sfKeyboard_isScancodePressed(sfScanR) && player_Gmode)
 		{
 			keys[i].hasItem = true;
@@ -90,14 +105,19 @@ int main()
 
 
 		updateMap(window);
-		updateMob();
-		updatePlayer();
+		if (state == GAME)
+		{
+			if(!player_Gmode)
+				updateMob();
+
+			updatePlayer();
+		}
 		if(!player_Gmode)
 			updatePNJ();
 		updateMusic();
 		updateItems();
 
-		if(state == MENU)
+		if(state == MENU || state == DEATH)
 			updateMenu(window);
 
 		if (state == SETTINGS)
@@ -162,10 +182,18 @@ int main()
 			sfView_setCenter(view, posView);
 			sfRenderWindow_setView(window, view);
 			displayMap(window);
+
+			for (int i = 0; i < 4; i++)
+				sfRenderWindow_drawSprite(window, rituel[i].sprite, NULL);
+
 			displayMob(window);
 			if (position.y > posGate.y)
 			{
 				sfRenderWindow_drawSprite(window, spPortal, NULL);
+				if (showNoEndText)
+				{
+					sfRenderWindow_drawText(window, textNoEnd, NULL);
+				}
 				if (debugMode)
 					sfRenderWindow_drawRectangleShape(window, hb_portalRect, NULL);
 
@@ -205,6 +233,7 @@ int main()
 
 			//View minimap
 			sfView_setCenter(view, posViewMinimap);
+
 			sfRenderWindow_setView(window, viewMinimap);
 			sfRenderWindow_drawRectangleShape(window, Minimap_bg, NULL);
 			displayMap(window);
@@ -217,7 +246,7 @@ int main()
 			sfRenderWindow_setView(window, editorView);
 			displayMap(window);
 		}
-		if (state == MENU || state == SETTINGS || state == PAUSE_MENU)
+		if (state == MENU || state == SETTINGS || state == PAUSE_MENU || state == DEATH)
 		{
 			sfRenderWindow_setView(window, sfRenderWindow_getDefaultView(window));
 
@@ -230,6 +259,12 @@ int main()
 		{
 			sfRenderWindow_setView(window, sfRenderWindow_getDefaultView(window));
 			displayEnd(window);
+		}
+		
+		if (state == DEATH)
+		{
+			sfRenderWindow_setView(window, sfRenderWindow_getDefaultView(window));
+			displayDeathScreen(window);
 		}
 
 

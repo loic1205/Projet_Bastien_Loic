@@ -22,16 +22,10 @@ sfTexture* rituelTextureDark;
 sfTexture* rituelTextureLight;
 size_t compteur=0;
 
-typedef struct Rituel Rituel;
-struct Rituel {
-	sfSprite* sprite;
-	bool isPickedUp;
-};
-Rituel rituel[4];
+
 
 //texture portail
 sfTexture* texPortal;
-sfSprite* spPortal;
 sfIntRect irectPortal = {10, 10, 100, 100};
 sfVector2f posGate = { 1780.0f, 20.0f };
 sfRectangleShape* hb_portalRect;
@@ -44,8 +38,6 @@ increment = false;
 
 //texte si le joueur n'a pas toute les clées et essaie de prendre le portail
 sfFont* font;
-sfText* textNoEnd;
-bool showNoEndText;
 float timerText;
 
 float keyTimer = 0.0f;
@@ -71,7 +63,6 @@ void initMap()
 	sfText_setScale(textNoEnd, (sfVector2f) { 0.15, 0.15 });
 
 	// récupère le sprite du portail
-	posGate = (sfVector2f){ 100.0f, 200.0f };
 	texPortal = sfTexture_createFromFile(TEXTURE_PATH"/tileset/Gate_End.png", NULL);
 	spPortal = sfSprite_create(texPortal);
 	sfSprite_setPosition(spPortal, posGate); // position de base du portail au lancement 
@@ -88,11 +79,32 @@ void initMap()
 	rituelTextureDark = sfTexture_createFromFile(TEXTURE_PATH"/tileset/rituel_darkShadow.png", NULL);
 	rituelTextureLight = sfTexture_createFromFile(TEXTURE_PATH"/tileset/rituel_lightShadow.png", NULL);
 
-	for (int i = 0; i < 4; i++)
+	for (int i = 0; i < 4; i++) // emplacement de base des 4 rituels
 	{
-		rituel[i].sprite = sfSprite_create(rituelTextureDark);
-		sfSprite_setPosition(rituel[i].sprite, (sfVector2f){100 + 500*i, 100});
-		rituel[i].isPickedUp = false;
+		if (i == 0)
+		{
+			rituel[i].sprite = sfSprite_create(rituelTextureDark);
+			sfSprite_setPosition(rituel[i].sprite, (sfVector2f) { 160, 750 });
+			rituel[i].isPickedUp = false;
+		}
+		else if (i == 1)
+		{
+			rituel[i].sprite = sfSprite_create(rituelTextureDark);
+			sfSprite_setPosition(rituel[i].sprite, (sfVector2f) { 2230, 1030 });
+			rituel[i].isPickedUp = false;
+		}
+		else if (i == 2)
+		{
+			rituel[i].sprite = sfSprite_create(rituelTextureDark);
+			sfSprite_setPosition(rituel[i].sprite, (sfVector2f) { 2300, 20 });
+			rituel[i].isPickedUp = false;
+		}
+		else if (i == 3)
+		{
+			rituel[i].sprite = sfSprite_create(rituelTextureDark);
+			sfSprite_setPosition(rituel[i].sprite, (sfVector2f) { 610, 655 });
+			rituel[i].isPickedUp = false;
+		}
 	}
 
 	// récupère le tileSheet de la map
@@ -191,11 +203,19 @@ void updateMap(sfRenderWindow* _window)
 		
 		if (sfKeyboard_isScancodePressed(sfScanF) && keyTimer >= 0.2f)
 		{
+			sfSoundBuffer* rituelBuffer = sfSoundBuffer_createFromFile(SOUND_PATH"SFX/rituel_1-3.mp3"); // initialise le son des rituels
+			sfSound* rituel_sfx = sfSound_create(rituelBuffer);
+
+			sfSoundBuffer* last_rituelBuffer = sfSoundBuffer_createFromFile(SOUND_PATH"SFX/last_rituel.mp3"); // initialise le son du dernier rituel
+			sfSound* last_rituel_sfx = sfSound_create(last_rituelBuffer);
+
 			// interaction rituel
 			for (int i = 0; i < 4; i++)
 			{
 				if (abs(sfSprite_getPosition(rituel[i].sprite).x+32 - position.x) <= 20 && abs(sfSprite_getPosition(rituel[i].sprite).y+32 - position.y) <= 20 && !rituel[i].isPickedUp)
 				{
+					if(sfxSound)
+						sfSound_play(rituel_sfx);
 					increment = true;
 					rituel[i].isPickedUp = true;
 					sfSprite_setTexture(rituel[i].sprite, rituelTextureLight, NULL);
@@ -214,6 +234,8 @@ void updateMap(sfRenderWindow* _window)
 			{
 				if (keys[3].hasItem)
 				{
+					if (sfxSound)
+						sfSound_play(last_rituel_sfx);
 					state = END; // affiche l'écran de fin du jeu
 				}
 				else
@@ -489,14 +511,10 @@ void displayMap(sfRenderWindow* _window)
 		}
 	}
 
-	for(int i = 0; i<4; i++)
-		sfRenderWindow_drawSprite(_window, rituel[i].sprite, NULL);
+	
 
-	if (showNoEndText)
-	{
-		sfRenderWindow_drawText(_window, textNoEnd, NULL);
-	}
 
+	
 
 	/////////////////////////////////////////////////////
 	////                                             ////
@@ -584,11 +602,11 @@ bool collisionMapPlayer(sfFloatRect _sprite, Direction _direction, sfVector2f _v
 	// Si la ou les case(s) est une case non traversable ( entre 3 et 39 )
 	for (int l = 0; l < NB_LAYERS; l++)
 	{
-		if (map[l][nextPosInTab.y][nextPosInTab.x] >= 3 && map[l][nextPosInTab.y][nextPosInTab.x] <= 7 || map[l][nextPosInTab2.y][nextPosInTab2.x] >= 3 && map[l][nextPosInTab2.y][nextPosInTab2.x] <= 7
-			|| map[l][nextPosInTab.y][nextPosInTab.x] >= 11 && map[l][nextPosInTab.y][nextPosInTab.x] <= 15 || map[l][nextPosInTab2.y][nextPosInTab2.x] >= 11 && map[l][nextPosInTab2.y][nextPosInTab2.x] <= 15
-			|| map[l][nextPosInTab.y][nextPosInTab.x] >= 19 && map[l][nextPosInTab.y][nextPosInTab.x] <= 23 || map[l][nextPosInTab2.y][nextPosInTab2.x] >= 19 && map[l][nextPosInTab2.y][nextPosInTab2.x] <= 23
-			|| map[l][nextPosInTab.y][nextPosInTab.x] >= 30 && map[l][nextPosInTab.y][nextPosInTab.x] <= 32 || map[l][nextPosInTab2.y][nextPosInTab2.x] >= 30 && map[l][nextPosInTab2.y][nextPosInTab2.x] <= 32
-			|| map[l][nextPosInTab.y][nextPosInTab.x] >= 38 && map[l][nextPosInTab.y][nextPosInTab.x] <= 39 || map[l][nextPosInTab2.y][nextPosInTab2.x] >= 38 && map[l][nextPosInTab2.y][nextPosInTab2.x] <= 39)
+		if (map[l][nextPosInTab.y][nextPosInTab.x] >= 3 && map[l][nextPosInTab.y][nextPosInTab.x] <= 7 && !player_Gmode || map[l][nextPosInTab2.y][nextPosInTab2.x] >= 3 && map[l][nextPosInTab2.y][nextPosInTab2.x] <= 7 && !player_Gmode
+			|| map[l][nextPosInTab.y][nextPosInTab.x] >= 11 && map[l][nextPosInTab.y][nextPosInTab.x] <= 15 && !player_Gmode || map[l][nextPosInTab2.y][nextPosInTab2.x] >= 11 && map[l][nextPosInTab2.y][nextPosInTab2.x] <= 15 && !player_Gmode
+			|| map[l][nextPosInTab.y][nextPosInTab.x] >= 19 && map[l][nextPosInTab.y][nextPosInTab.x] <= 23 && !player_Gmode || map[l][nextPosInTab2.y][nextPosInTab2.x] >= 19 && map[l][nextPosInTab2.y][nextPosInTab2.x] <= 23 && !player_Gmode
+			|| map[l][nextPosInTab.y][nextPosInTab.x] >= 30 && map[l][nextPosInTab.y][nextPosInTab.x] <= 32 && !player_Gmode || map[l][nextPosInTab2.y][nextPosInTab2.x] >= 30 && map[l][nextPosInTab2.y][nextPosInTab2.x] <= 32 && !player_Gmode
+			|| map[l][nextPosInTab.y][nextPosInTab.x] >= 38 && map[l][nextPosInTab.y][nextPosInTab.x] <= 39 && !player_Gmode || map[l][nextPosInTab2.y][nextPosInTab2.x] >= 38 && map[l][nextPosInTab2.y][nextPosInTab2.x] <= 39 && !player_Gmode)
 		{
 			return true; // retourne sfTrue si collision
 		}

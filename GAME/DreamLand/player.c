@@ -102,6 +102,7 @@ void updatePlayer()
 		/////////////////////////////////////////////////////
 
 		// déplacement vers le haut
+		hasMoved = false;
 
 		if (sfKeyboard_isScancodePressed(sfScanW) && position.y > 0 && !player_attack && !isTalking && !collisionPlayer_Sprite(hb_Player, hb_pnj, HAUT, velocity) && !collisionPlayer_Sprite(hb_Player, hb_portal, HAUT, velocity))
 		{
@@ -166,6 +167,7 @@ void updatePlayer()
 			}
 			frameY = DROITE;
 			hasMoved = true;
+
 		}
 
 
@@ -243,6 +245,12 @@ void updatePlayer()
 		sfSprite_setPosition(spPlayer, position);
 		playerfrect = sfSprite_getGlobalBounds(spPlayer);
 	}
+
+	if (!player_Gmode && (collisionPlayer_Sprite(hb_boss, hb_Player, HAUT, velocity) || collisionPlayer_Sprite(hb_boss, hb_Player, BAS, velocity) || collisionPlayer_Sprite(hb_boss, hb_Player, GAUCHE, velocity) || collisionPlayer_Sprite(hb_boss, hb_Player, DROITE, velocity)))
+		state = DEATH;
+
+	
+
 }
 
 
@@ -253,7 +261,14 @@ void displayPlayer(sfRenderWindow* _window)
 	sfRenderWindow_drawSprite(_window, spPlayer, NULL);
 	if (debugMode)
 		sfRenderWindow_drawRectangleShape(_window, hbPlayerRect, NULL);
+
+	if (state == DEATH)
+	{
+		displayDeathScreen(_window);
+	}
 }
+
+
 
 void destroyPLayer()
 {

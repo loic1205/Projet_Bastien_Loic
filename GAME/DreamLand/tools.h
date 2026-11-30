@@ -29,11 +29,24 @@ bool isTalking;
 bool player_Gmode;
 bool debugMode;
 bool endGame;
+bool reset;
 
 typedef enum { BAS, HAUT, GAUCHE, DROITE }Direction;
-typedef enum { MENU, GAME, EDITOR, PAUSE_MENU, SETTINGS, END }State;
+typedef enum { MENU, GAME, EDITOR, PAUSE_MENU, SETTINGS, END, DEATH }State;
 State state;
 FILE* fichier;
+
+
+typedef struct Rituel Rituel;
+struct Rituel {
+	sfSprite* sprite;
+	bool isPickedUp;
+};
+Rituel rituel[4];
+sfSprite* spPortal;
+
+sfText* textNoEnd;
+bool showNoEndText;
 
 sfView* editorView;
 sfVector2f posView;
