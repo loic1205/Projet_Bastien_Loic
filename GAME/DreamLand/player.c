@@ -102,6 +102,7 @@ void updatePlayer()
 		/////////////////////////////////////////////////////
 
 		// déplacement vers le haut
+		hasMoved = false;
 
 		if (sfKeyboard_isScancodePressed(sfScanW) && position.y > 0 && !player_attack && !isTalking && !collisionPlayer_Sprite(hb_Player, hb_pnj, HAUT, velocity) && !collisionPlayer_Sprite(hb_Player, hb_portal, HAUT, velocity))
 		{
@@ -166,6 +167,7 @@ void updatePlayer()
 			}
 			frameY = DROITE;
 			hasMoved = true;
+
 		}
 
 

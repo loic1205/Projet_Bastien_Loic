@@ -75,6 +75,9 @@ void updatePNJ()
 
 	if (state == GAME)
 	{
+		sfSoundBuffer* talkingBuffer = sfSoundBuffer_createFromFile(SOUND_PATH"SFX/dialog_pnj.mp3"); // initialise le son du pnj
+		sfSound* talking_sfx = sfSound_create(talkingBuffer);
+
 		pnjTimer += getDeltaTime();
 
 		// interactions avec le pnj pour initier le dialogue
@@ -82,8 +85,10 @@ void updatePNJ()
 		{
 			pnjTimer = 0.0f;
 			isTalking = true;
+			sfx_isLooping = true;
 			if (dialog == 0)
 				dialog = 1;
+			sfSound_play(talking_sfx);
 		}			
 
 		// continue le dialogue une fois qu'il a était initié et le remet à zéro pour pouvoir relancer le dialogue
@@ -91,10 +96,13 @@ void updatePNJ()
 		{
 			pnjTimer = 0.0f;
 
+
 			int total = (int)strlen(lines[dialog]);
 			if ((int)(typeTimer * TYPE_SPEED) < total)
 			{
 				typeTimer = total / TYPE_SPEED; 
+				sfSound_pause(talking_sfx);
+				sfSound_setLooping(talking_sfx, false);
 			}
 			else
 			{

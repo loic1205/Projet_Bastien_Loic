@@ -75,8 +75,6 @@ sfSprite* spBackground_MenuWindow;
 sfIntRect irectBackground_MenuWindow = { 0, 0, 1200, 700 };
 
 
-
-
 // inits sprite fenêtre de jeu state = PAUSE_MENU
 
 sfTexture* texButtonPM;
@@ -93,7 +91,6 @@ sfText* textPlayButtonPM;
 sfText* textSettingsButtonPM;
 sfText* textMenuButtonPM;
 sfText* textLeaveButtonPM;
-
 
 
 // inits sprite fenêtre de jeu state = SETTINGS
@@ -117,15 +114,11 @@ sfRectangleShape* rectangleSM;
 
 
 //inits de la fin
-
-
 sfText* endingText;
-
 
 //inits de la mort
 
 sfText* deathText;
-
 
 
 float butonPressedTimer = 0.0f;
