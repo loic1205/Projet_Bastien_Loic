@@ -1,45 +1,58 @@
 ﻿  map.c
-C:\Users\Loïc\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(71,44): warning C4305: 'initialisation' : troncation de 'double' à 'float'
-C:\Users\Loïc\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(71,50): warning C4305: 'initialisation' : troncation de 'double' à 'float'
-C:\Users\Loïc\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(79,38): warning C4244: 'initialisation' : conversion de 'double' en 'float', perte possible de données
-C:\Users\Loïc\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(93,59): warning C4244: 'initialisation' : conversion de 'int' en 'float', perte possible de données
-C:\Users\Loïc\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(169,39): warning C4244: 'initialisation' : conversion de 'double' en 'float', perte possible de données
-C:\Users\Loïc\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(196,57): warning C4244: 'fonction' : conversion de 'float' en 'int', perte possible de données
-C:\Users\Loïc\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(196,128): warning C4244: 'fonction' : conversion de 'float' en 'int', perte possible de données
-C:\Users\Loïc\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(200,64): warning C4047: 'fonction' : les niveaux d'indirection de 'bool' et de 'void *' sont différents
-C:\Users\Loïc\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(200,64): warning C4024: 'sfSprite_setTexture' : types différents pour le paramètre formel et réel 3
-C:\Users\Loïc\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(212,45): warning C4244: 'fonction' : conversion de 'float' en 'int', perte possible de données
-C:\Users\Loïc\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(212,108): warning C4244: 'fonction' : conversion de 'float' en 'int', perte possible de données
-C:\Users\Loïc\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(231,113): warning C4244: 'initialisation' : conversion de 'double' en 'float', perte possible de données
-C:\Users\Loïc\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(263,79): warning C4244: 'initialisation' : conversion de 'int' en 'float', perte possible de données
-C:\Users\Loïc\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(263,98): warning C4244: 'initialisation' : conversion de 'int' en 'float', perte possible de données
-C:\Users\Loïc\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(270,81): warning C4244: 'initialisation' : conversion de 'int' en 'float', perte possible de données
-C:\Users\Loïc\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(270,102): warning C4244: 'initialisation' : conversion de 'int' en 'float', perte possible de données
-C:\Users\Loïc\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(280,43): warning C4244: 'initialisation' : conversion de 'int' en 'float', perte possible de données
-C:\Users\Loïc\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(280,64): warning C4244: 'initialisation' : conversion de 'int' en 'float', perte possible de données
-C:\Users\Loïc\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(290,43): warning C4244: 'initialisation' : conversion de 'int' en 'float', perte possible de données
-C:\Users\Loïc\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(290,64): warning C4244: 'initialisation' : conversion de 'int' en 'float', perte possible de données
-C:\Users\Loïc\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(299,47): warning C4244: 'initialisation' : conversion de 'int' en 'float', perte possible de données
-C:\Users\Loïc\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(299,68): warning C4244: 'initialisation' : conversion de 'int' en 'float', perte possible de données
-C:\Users\Loïc\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(511,17): warning C4047: '==' : les niveaux d'indirection de 'sfSprite *' et de 'int' sont différents
-C:\Users\Loïc\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(484,25): warning C4244: 'initialisation' : conversion de 'int' en 'float', perte possible de données
-C:\Users\Loïc\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(484,46): warning C4244: 'initialisation' : conversion de 'int' en 'float', perte possible de données
-C:\Users\Loïc\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(560,39): warning C4244: '=' : conversion de 'float' en 'int', perte possible de données
-C:\Users\Loïc\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(561,71): warning C4244: '=' : conversion de 'float' en 'int', perte possible de données
-C:\Users\Loïc\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(562,59): warning C4244: '=' : conversion de 'float' en 'int', perte possible de données
-C:\Users\Loïc\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(563,72): warning C4244: '=' : conversion de 'float' en 'int', perte possible de données
-C:\Users\Loïc\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(567,39): warning C4244: '=' : conversion de 'float' en 'int', perte possible de données
-C:\Users\Loïc\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(568,88): warning C4244: '=' : conversion de 'float' en 'int', perte possible de données
-C:\Users\Loïc\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(569,59): warning C4244: '=' : conversion de 'float' en 'int', perte possible de données
-C:\Users\Loïc\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(570,89): warning C4244: '=' : conversion de 'float' en 'int', perte possible de données
-C:\Users\Loïc\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(574,71): warning C4244: '=' : conversion de 'float' en 'int', perte possible de données
-C:\Users\Loïc\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(575,41): warning C4244: '=' : conversion de 'float' en 'int', perte possible de données
-C:\Users\Loïc\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(576,72): warning C4244: '=' : conversion de 'float' en 'int', perte possible de données
-C:\Users\Loïc\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(577,59): warning C4244: '=' : conversion de 'float' en 'int', perte possible de données
-C:\Users\Loïc\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(581,88): warning C4244: '=' : conversion de 'float' en 'int', perte possible de données
-C:\Users\Loïc\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(582,39): warning C4244: '=' : conversion de 'float' en 'int', perte possible de données
-C:\Users\Loïc\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(583,89): warning C4244: '=' : conversion de 'float' en 'int', perte possible de données
-C:\Users\Loïc\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(584,59): warning C4244: '=' : conversion de 'float' en 'int', perte possible de données
-C:\Users\Loïc\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(624,2): warning C4098: 'saveMap' : fonction 'void' retournant une valeur
-C:\Users\Loïc\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(634,2): warning C4098: 'saveMapBin' : fonction 'void' retournant une valeur
-  DreamLand.vcxproj -> C:\Users\Loïc\Documents\GitHub\Projet_Bastien_Loic\GAME\Debug\DreamLand.exe
+C:\Users\l.begue\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(71,44): warning C4305: 'initialisation' : troncation de 'double' à 'float'
+C:\Users\l.begue\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(71,50): warning C4305: 'initialisation' : troncation de 'double' à 'float'
+C:\Users\l.begue\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(79,38): warning C4244: 'initialisation' : conversion de 'double' en 'float', perte possible de données
+C:\Users\l.begue\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(190,39): warning C4244: 'initialisation' : conversion de 'double' en 'float', perte possible de données
+C:\Users\l.begue\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(217,57): warning C4244: 'fonction' : conversion de 'float' en 'int', perte possible de données
+C:\Users\l.begue\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(217,128): warning C4244: 'fonction' : conversion de 'float' en 'int', perte possible de données
+C:\Users\l.begue\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(221,64): warning C4047: 'fonction' : les niveaux d'indirection de 'bool' et de 'void *' sont différents
+C:\Users\l.begue\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(221,64): warning C4024: 'sfSprite_setTexture' : types différents pour le paramètre formel et réel 3
+C:\Users\l.begue\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(233,45): warning C4244: 'fonction' : conversion de 'float' en 'int', perte possible de données
+C:\Users\l.begue\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(233,108): warning C4244: 'fonction' : conversion de 'float' en 'int', perte possible de données
+C:\Users\l.begue\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(252,113): warning C4244: 'initialisation' : conversion de 'double' en 'float', perte possible de données
+C:\Users\l.begue\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(284,79): warning C4244: 'initialisation' : conversion de 'int' en 'float', perte possible de données
+C:\Users\l.begue\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(284,98): warning C4244: 'initialisation' : conversion de 'int' en 'float', perte possible de données
+C:\Users\l.begue\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(291,81): warning C4244: 'initialisation' : conversion de 'int' en 'float', perte possible de données
+C:\Users\l.begue\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(291,102): warning C4244: 'initialisation' : conversion de 'int' en 'float', perte possible de données
+C:\Users\l.begue\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(301,43): warning C4244: 'initialisation' : conversion de 'int' en 'float', perte possible de données
+C:\Users\l.begue\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(301,64): warning C4244: 'initialisation' : conversion de 'int' en 'float', perte possible de données
+C:\Users\l.begue\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(311,43): warning C4244: 'initialisation' : conversion de 'int' en 'float', perte possible de données
+C:\Users\l.begue\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(311,64): warning C4244: 'initialisation' : conversion de 'int' en 'float', perte possible de données
+C:\Users\l.begue\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(320,47): warning C4244: 'initialisation' : conversion de 'int' en 'float', perte possible de données
+C:\Users\l.begue\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(320,68): warning C4244: 'initialisation' : conversion de 'int' en 'float', perte possible de données
+C:\Users\l.begue\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(531,17): warning C4047: '==' : les niveaux d'indirection de 'sfSprite *' et de 'int' sont différents
+C:\Users\l.begue\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(505,25): warning C4244: 'initialisation' : conversion de 'int' en 'float', perte possible de données
+C:\Users\l.begue\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(505,46): warning C4244: 'initialisation' : conversion de 'int' en 'float', perte possible de données
+C:\Users\l.begue\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(580,39): warning C4244: '=' : conversion de 'float' en 'int', perte possible de données
+C:\Users\l.begue\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(581,71): warning C4244: '=' : conversion de 'float' en 'int', perte possible de données
+C:\Users\l.begue\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(582,59): warning C4244: '=' : conversion de 'float' en 'int', perte possible de données
+C:\Users\l.begue\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(583,72): warning C4244: '=' : conversion de 'float' en 'int', perte possible de données
+C:\Users\l.begue\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(587,39): warning C4244: '=' : conversion de 'float' en 'int', perte possible de données
+C:\Users\l.begue\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(588,88): warning C4244: '=' : conversion de 'float' en 'int', perte possible de données
+C:\Users\l.begue\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(589,59): warning C4244: '=' : conversion de 'float' en 'int', perte possible de données
+C:\Users\l.begue\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(590,89): warning C4244: '=' : conversion de 'float' en 'int', perte possible de données
+C:\Users\l.begue\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(594,71): warning C4244: '=' : conversion de 'float' en 'int', perte possible de données
+C:\Users\l.begue\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(595,41): warning C4244: '=' : conversion de 'float' en 'int', perte possible de données
+C:\Users\l.begue\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(596,72): warning C4244: '=' : conversion de 'float' en 'int', perte possible de données
+C:\Users\l.begue\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(597,59): warning C4244: '=' : conversion de 'float' en 'int', perte possible de données
+C:\Users\l.begue\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(601,88): warning C4244: '=' : conversion de 'float' en 'int', perte possible de données
+C:\Users\l.begue\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(602,39): warning C4244: '=' : conversion de 'float' en 'int', perte possible de données
+C:\Users\l.begue\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(603,89): warning C4244: '=' : conversion de 'float' en 'int', perte possible de données
+C:\Users\l.begue\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(604,59): warning C4244: '=' : conversion de 'float' en 'int', perte possible de données
+C:\Users\l.begue\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(644,2): warning C4098: 'saveMap' : fonction 'void' retournant une valeur
+C:\Users\l.begue\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(654,2): warning C4098: 'saveMapBin' : fonction 'void' retournant une valeur
+  player.c
+C:\Users\l.begue\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\player.c(87,49): warning C4047: 'fonction' : les niveaux d'indirection de 'bool' et de 'void *' sont différents
+C:\Users\l.begue\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\player.c(87,49): warning C4024: 'sfSprite_setTexture' : types différents pour le paramètre formel et réel 3
+C:\Users\l.begue\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\player.c(95,45): warning C4047: 'fonction' : les niveaux d'indirection de 'bool' et de 'void *' sont différents
+C:\Users\l.begue\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\player.c(95,45): warning C4024: 'sfSprite_setTexture' : types différents pour le paramètre formel et réel 3
+C:\Users\l.begue\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\player.c(193,53): warning C4047: 'fonction' : les niveaux d'indirection de 'bool' et de 'void *' sont différents
+C:\Users\l.begue\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\player.c(193,53): warning C4024: 'sfSprite_setTexture' : types différents pour le paramètre formel et réel 3
+C:\Users\l.begue\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\player.c(211,51): warning C4047: 'fonction' : les niveaux d'indirection de 'bool' et de 'void *' sont différents
+C:\Users\l.begue\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\player.c(211,51): warning C4024: 'sfSprite_setTexture' : types différents pour le paramètre formel et réel 3
+C:\Users\l.begue\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\player.c(222,46): warning C4047: 'fonction' : les niveaux d'indirection de 'bool' et de 'void *' sont différents
+C:\Users\l.begue\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\player.c(222,46): warning C4024: 'sfSprite_setTexture' : types différents pour le paramètre formel et réel 3
+C:\Users\l.begue\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\player.c(234,50): warning C4047: 'fonction' : les niveaux d'indirection de 'bool' et de 'void *' sont différents
+C:\Users\l.begue\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\player.c(234,50): warning C4024: 'sfSprite_setTexture' : types différents pour le paramètre formel et réel 3
+  Génération de code en cours...
+  DreamLand.vcxproj -> C:\Users\l.begue\Documents\GitHub\Projet_Bastien_Loic\GAME\Debug\DreamLand.exe
