@@ -509,6 +509,7 @@ void displayMap(sfRenderWindow* _window)
 		}
 	}
 
+	
 	sfRenderWindow_drawSprite(_window, spPortal, NULL);
 
 	for(int i = 0; i<4; i++)

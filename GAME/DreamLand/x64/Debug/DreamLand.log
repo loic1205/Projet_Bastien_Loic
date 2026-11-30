@@ -1,8 +1,52 @@
-﻿  mob.c
+﻿  map.c
+  mob.c
+C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(71,44): warning C4305: 'initializing': truncation from 'double' to 'float'
+C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(71,50): warning C4305: 'initializing': truncation from 'double' to 'float'
+C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(79,38): warning C4244: 'initializing': conversion from 'double' to 'float', possible loss of data
+C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(190,39): warning C4244: 'initializing': conversion from 'double' to 'float', possible loss of data
+C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(217,57): warning C4244: 'function': conversion from 'float' to 'int', possible loss of data
+C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(217,128): warning C4244: 'function': conversion from 'float' to 'int', possible loss of data
+C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(221,64): warning C4047: 'function': 'bool' differs in levels of indirection from 'void *'
+C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(221,64): warning C4024: 'sfSprite_setTexture': different types for formal and actual parameter 3
+C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(233,45): warning C4244: 'function': conversion from 'float' to 'int', possible loss of data
+C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(233,108): warning C4244: 'function': conversion from 'float' to 'int', possible loss of data
+C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(252,113): warning C4244: 'initializing': conversion from 'double' to 'float', possible loss of data
+C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(284,79): warning C4244: 'initializing': conversion from 'int' to 'float', possible loss of data
+C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(284,98): warning C4244: 'initializing': conversion from 'int' to 'float', possible loss of data
+C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(291,81): warning C4244: 'initializing': conversion from 'int' to 'float', possible loss of data
+C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(291,102): warning C4244: 'initializing': conversion from 'int' to 'float', possible loss of data
+C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(301,43): warning C4244: 'initializing': conversion from 'int' to 'float', possible loss of data
+C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(301,64): warning C4244: 'initializing': conversion from 'int' to 'float', possible loss of data
+C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(311,43): warning C4244: 'initializing': conversion from 'int' to 'float', possible loss of data
+C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(311,64): warning C4244: 'initializing': conversion from 'int' to 'float', possible loss of data
+C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(320,47): warning C4244: 'initializing': conversion from 'int' to 'float', possible loss of data
+C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(320,68): warning C4244: 'initializing': conversion from 'int' to 'float', possible loss of data
+C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(531,17): warning C4047: '==': 'sfSprite *' differs in levels of indirection from 'int'
+C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(505,25): warning C4244: 'initializing': conversion from 'int' to 'float', possible loss of data
+C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(505,46): warning C4244: 'initializing': conversion from 'int' to 'float', possible loss of data
+C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(580,39): warning C4244: '=': conversion from 'float' to 'int', possible loss of data
+C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(581,71): warning C4244: '=': conversion from 'float' to 'int', possible loss of data
+C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(582,59): warning C4244: '=': conversion from 'float' to 'int', possible loss of data
+C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(583,72): warning C4244: '=': conversion from 'float' to 'int', possible loss of data
+C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(587,39): warning C4244: '=': conversion from 'float' to 'int', possible loss of data
+C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(588,88): warning C4244: '=': conversion from 'float' to 'int', possible loss of data
+C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(589,59): warning C4244: '=': conversion from 'float' to 'int', possible loss of data
+C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(590,89): warning C4244: '=': conversion from 'float' to 'int', possible loss of data
+C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(594,71): warning C4244: '=': conversion from 'float' to 'int', possible loss of data
+C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(595,41): warning C4244: '=': conversion from 'float' to 'int', possible loss of data
+C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(596,72): warning C4244: '=': conversion from 'float' to 'int', possible loss of data
+C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(597,59): warning C4244: '=': conversion from 'float' to 'int', possible loss of data
+C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(601,88): warning C4244: '=': conversion from 'float' to 'int', possible loss of data
+C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(602,39): warning C4244: '=': conversion from 'float' to 'int', possible loss of data
+C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(603,89): warning C4244: '=': conversion from 'float' to 'int', possible loss of data
+C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(604,59): warning C4244: '=': conversion from 'float' to 'int', possible loss of data
+C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(644,2): warning C4098: 'saveMap': 'void' function returning a value
+C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\map.c(654,2): warning C4098: 'saveMapBin': 'void' function returning a value
 C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\mob.c(161,49): warning C4047: 'function': 'bool' differs in levels of indirection from 'void *'
 C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\mob.c(161,49): warning C4024: 'sfSprite_setTexture': different types for formal and actual parameter 3
 C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\mob.c(179,47): warning C4047: 'function': 'bool' differs in levels of indirection from 'void *'
 C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\mob.c(179,47): warning C4024: 'sfSprite_setTexture': different types for formal and actual parameter 3
 C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\mob.c(190,47): warning C4047: 'function': 'bool' differs in levels of indirection from 'void *'
 C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\mob.c(190,47): warning C4024: 'sfSprite_setTexture': different types for formal and actual parameter 3
+  Generating Code...
   DreamLand.vcxproj -> C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\Debug\DreamLand.exe

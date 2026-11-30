@@ -227,7 +227,6 @@ int main()
 			sfRenderWindow_drawRectangleShape(window, Minimap_bg, NULL);
 			displayMap(window);
 			displayPlayer(window);
-			displayMob(window);
 		}
 		if (state == EDITOR)
 		{

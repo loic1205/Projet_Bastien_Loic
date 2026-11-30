@@ -21,7 +21,7 @@ int bossAnimLenght = 0;
 
 bool bossHasMoved = false;
 bool boss_attack = false;
-s
+
 float bossTimer = 0.0f;
 
 
