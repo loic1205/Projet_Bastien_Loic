@@ -27,7 +27,7 @@ size_t compteur=0;
 //texture portail
 sfTexture* texPortal;
 sfIntRect irectPortal = {10, 10, 100, 100};
-sfVector2f posGate = { 1780.0f, 20.0f };
+sfVector2f posGate = { 1805.0f, 10.0f };
 sfRectangleShape* hb_portalRect;
 
 sfEvent event;
@@ -84,25 +84,25 @@ void initMap()
 		if (i == 0)
 		{
 			rituel[i].sprite = sfSprite_create(rituelTextureDark);
-			sfSprite_setPosition(rituel[i].sprite, (sfVector2f) { 160, 750 });
+			sfSprite_setPosition(rituel[i].sprite, (sfVector2f) { 120, 835 });
 			rituel[i].isPickedUp = false;
 		}
 		else if (i == 1)
 		{
 			rituel[i].sprite = sfSprite_create(rituelTextureDark);
-			sfSprite_setPosition(rituel[i].sprite, (sfVector2f) { 2230, 1030 });
+			sfSprite_setPosition(rituel[i].sprite, (sfVector2f) { 2250, 1085 });
 			rituel[i].isPickedUp = false;
 		}
 		else if (i == 2)
 		{
 			rituel[i].sprite = sfSprite_create(rituelTextureDark);
-			sfSprite_setPosition(rituel[i].sprite, (sfVector2f) { 2300, 20 });
+			sfSprite_setPosition(rituel[i].sprite, (sfVector2f) { 2220, 10 });
 			rituel[i].isPickedUp = false;
 		}
 		else if (i == 3)
 		{
 			rituel[i].sprite = sfSprite_create(rituelTextureDark);
-			sfSprite_setPosition(rituel[i].sprite, (sfVector2f) { 610, 655 });
+			sfSprite_setPosition(rituel[i].sprite, (sfVector2f) { 607, 580 });
 			rituel[i].isPickedUp = false;
 		}
 	}

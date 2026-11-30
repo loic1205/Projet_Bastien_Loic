@@ -18,6 +18,9 @@ int main()
 	sfVideoMode mode = { WIDTH_WINDOW_GAME / 2, HEIGHT_WINDOW_GAME / 2, 32 }; // fenêtre de jeu 
 	sfRenderWindow* window = sfRenderWindow_create(mode, "CSFML Window", sfResize | sfClose, sfWindowed, NULL);
 	sfEvent event;
+	sfRectangleShape* blackRectMinimap = sfRectangleShape_create();
+	sfRectangleShape_setFillColor(blackRectMinimap, sfBlack);
+	sfRectangleShape_setSize(blackRectMinimap, (sfVector2f) { WIDTH_WINDOW_GAME, HEIGHT_WINDOW_GAME });
 	posEditorView = (sfVector2f){ (MAP_WIDTH * TILE_SIZE) / 2, (MAP_HEIGHT * TILE_SIZE) / 2 };
 	sfxSound = true;
 	musicSound = true;
@@ -71,7 +74,6 @@ int main()
 			if (event.type == sfEvtClosed)
 				sfRenderWindow_close(window);
 		}
-
 		if ((state == GAME || state == EDITOR) && sfKeyboard_isScancodePressed(sfScanEscape))
 			state = PAUSE_MENU;
 
@@ -81,8 +83,7 @@ int main()
 		//////////////////////////
 
 
-
-		if (reset) 
+		if (reset)
 		{
 			initTools();
 			initPlayer();
@@ -107,17 +108,17 @@ int main()
 		updateMap(window);
 		if (state == GAME)
 		{
-			if(!player_Gmode)
+			if (!player_Gmode)
 				updateMob();
 
 			updatePlayer();
 		}
-		if(!player_Gmode)
+		if (!player_Gmode)
 			updatePNJ();
 		updateMusic();
 		updateItems();
 
-		if(state == MENU || state == DEATH)
+		if (state == MENU || state == DEATH)
 			updateMenu(window);
 
 		if (state == SETTINGS)
@@ -229,12 +230,13 @@ int main()
 
 
 
-				displayItems(window);
+			displayItems(window);
 
 			//View minimap
 			sfView_setCenter(view, posViewMinimap);
 
 			sfRenderWindow_setView(window, viewMinimap);
+			sfRenderWindow_drawRectangleShape(window, blackRectMinimap, NULL);
 			sfRenderWindow_drawRectangleShape(window, Minimap_bg, NULL);
 			displayMap(window);
 			displayPlayer(window);
@@ -245,6 +247,9 @@ int main()
 			sfView_setCenter(editorView, posEditorView);
 			sfRenderWindow_setView(window, editorView);
 			displayMap(window);
+			for (int i = 0; i < 4; i++)
+				sfRenderWindow_drawSprite(window, rituel[i].sprite, NULL);
+			sfRenderWindow_drawSprite(window, spPortal, NULL);
 		}
 		if (state == MENU || state == SETTINGS || state == PAUSE_MENU || state == DEATH)
 		{
@@ -260,7 +265,7 @@ int main()
 			sfRenderWindow_setView(window, sfRenderWindow_getDefaultView(window));
 			displayEnd(window);
 		}
-		
+
 		if (state == DEATH)
 		{
 			sfRenderWindow_setView(window, sfRenderWindow_getDefaultView(window));
@@ -269,8 +274,13 @@ int main()
 
 
 		sfRenderWindow_display(window);
-	}	
+	}
 
+
+	for (int i = 0; i < 4; i++)
+		printf("rituel:%d  x:%d y:%d\n", i, sfSprite_getPosition(rituel[i].sprite).x, sfSprite_getPosition(rituel[i].sprite).y);
+
+	printf("portail  x:%d y:%d\n", sfSprite_getPosition(spPortal).x, sfSprite_getPosition(spPortal).y);
 
 	//////////////////////////
 	//		   Save		    //
