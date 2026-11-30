@@ -211,11 +211,18 @@ void updateMap(sfRenderWindow* _window)
 		
 		if (sfKeyboard_isScancodePressed(sfScanF) && keyTimer >= 0.2f)
 		{
+			sfSoundBuffer* rituelBuffer = sfSoundBuffer_createFromFile(SOUND_PATH"SFX/rituel_1-3.mp3"); // initialise le son des rituels
+			sfSound* rituel_sfx = sfSound_create(rituelBuffer);
+
+			sfSoundBuffer* last_rituelBuffer = sfSoundBuffer_createFromFile(SOUND_PATH"SFX/last_rituel.mp3"); // initialise le son du dernier rituel
+			sfSound* last_rituel_sfx = sfSound_create(last_rituelBuffer);
+
 			// interaction rituel
 			for (int i = 0; i < 4; i++)
 			{
 				if (abs(sfSprite_getPosition(rituel[i].sprite).x+32 - position.x) <= 20 && abs(sfSprite_getPosition(rituel[i].sprite).y+32 - position.y) <= 20 && !rituel[i].isPickedUp)
 				{
+					sfSound_play(rituel_sfx);
 					increment = true;
 					rituel[i].isPickedUp = true;
 					sfSprite_setTexture(rituel[i].sprite, rituelTextureLight, NULL);
@@ -234,6 +241,7 @@ void updateMap(sfRenderWindow* _window)
 			{
 				if (keys[3].hasItem)
 				{
+					sfSound_play(last_rituel_sfx);
 					state = END; // affiche l'écran de fin du jeu
 				}
 				else
