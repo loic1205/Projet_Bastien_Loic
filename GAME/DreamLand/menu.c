@@ -303,7 +303,7 @@ void initMenu()
 
 	//inits ending
 	endingText = sfText_create(font);
-	sfText_setString(endingText, "Merci d avoir jouer a BLOODY BLOODLINE\n\n   ceci est la fin de la version alpha\n\n\n\n				CREDIT\n	_______________________________\n\n			Developer par:\n		-Begue Loic\n		-Bourret Colomban Bastien");
+	sfText_setString(endingText, "Merci d avoir jouer a BLOODY BLOODLINE\n\n   ceci est la fin de la version alpha\n\n\n\n				CREDIT\n	_______________________________\n\n			Developer par :\n		- Begue Loic\n		- Bourret Colomban Bastien");
 	sfText_setPosition(endingText, (sfVector2f){350, 100});
 
 	//inits death

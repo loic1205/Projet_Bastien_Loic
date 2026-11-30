@@ -1,2 +1,7 @@
-﻿  main.c
-  DreamLand.vcxproj -> C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\Debug\DreamLand.exe
+﻿  pnj.c
+C:\Users\l.begue\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\pnj.c(11,26): warning C4305: 'initialisation' : troncation de 'double' à 'float'
+C:\Users\l.begue\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\pnj.c(11,31): warning C4305: 'initialisation' : troncation de 'double' à 'float'
+C:\Users\l.begue\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\pnj.c(16,37): warning C4305: 'initialisation' : troncation de 'double' à 'float'
+C:\Users\l.begue\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\pnj.c(86,82): warning C4244: 'fonction' : conversion de 'float' en 'int', perte possible de données
+C:\Users\l.begue\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\pnj.c(86,123): warning C4244: 'fonction' : conversion de 'float' en 'int', perte possible de données
+  DreamLand.vcxproj -> C:\Users\l.begue\Documents\GitHub\Projet_Bastien_Loic\GAME\Debug\DreamLand.exe
