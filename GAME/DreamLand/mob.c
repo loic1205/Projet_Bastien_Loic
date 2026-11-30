@@ -8,7 +8,7 @@ sfTexture* texBoss_walk;
 sfSprite* spBoss;
 sfIntRect irectBoss = { 0, 0, 64, 64 };
 sfRectangleShape* hbBossRect;
-sfVector2f velocityBoss = { 50.0f, 50.0f };
+sfVector2f velocityBoss = { 85.0f, 85.0f };
 sfFloatRect zoneAgroBoss = { 0, 0, 2500, 1200 };
 sfRectangleShape* hbZonAgroBossRect;
 

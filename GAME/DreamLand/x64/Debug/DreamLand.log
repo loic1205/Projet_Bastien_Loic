@@ -1,2 +1,8 @@
-﻿  main.c
+﻿  mob.c
+C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\mob.c(161,49): warning C4047: 'function': 'bool' differs in levels of indirection from 'void *'
+C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\mob.c(161,49): warning C4024: 'sfSprite_setTexture': different types for formal and actual parameter 3
+C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\mob.c(179,47): warning C4047: 'function': 'bool' differs in levels of indirection from 'void *'
+C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\mob.c(179,47): warning C4024: 'sfSprite_setTexture': different types for formal and actual parameter 3
+C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\mob.c(190,47): warning C4047: 'function': 'bool' differs in levels of indirection from 'void *'
+C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\mob.c(190,47): warning C4024: 'sfSprite_setTexture': different types for formal and actual parameter 3
   DreamLand.vcxproj -> C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\Debug\DreamLand.exe

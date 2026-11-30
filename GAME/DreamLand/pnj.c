@@ -34,6 +34,9 @@ static const char* lines[5] =
 	"Trouve les rituels \n\x00E8parpill\x00E8s dans la cave \npour sortir d'ici."
 };
 
+sfSoundBuffer* talkingBuffer; // initialise le son du pnj
+sfSound* talking_sfx;
+
 void initPNJ()
 {
 
@@ -62,6 +65,8 @@ void initPNJ()
 	spDialogue = sfSprite_create(texDialogue);
 	sfSprite_setTextureRect(spDialogue, irectDialogue);
 	sfSprite_setScale(spDialogue, scaleDialogue);
+	talkingBuffer = sfSoundBuffer_createFromFile(SOUND_PATH"SFX/dialog_pnj.mp3"); // initialise le son du pnj
+	talking_sfx = sfSound_create(talkingBuffer);
 }
 
 void updatePNJ() 
@@ -75,13 +80,10 @@ void updatePNJ()
 
 	if (state == GAME)
 	{
-		sfSoundBuffer* talkingBuffer = sfSoundBuffer_createFromFile(SOUND_PATH"SFX/dialog_pnj.mp3"); // initialise le son du pnj
-		sfSound* talking_sfx = sfSound_create(talkingBuffer);
-
 		pnjTimer += getDeltaTime();
 
 		// interactions avec le pnj pour initier le dialogue
-		if (sfKeyboard_isScancodePressed(sfScanF) && pnjTimer > 0.2f && abs(position.x - positionPNJ.x) <= 20 && abs(position.y - positionPNJ.y) <= 20)
+		if (sfKeyboard_isScancodePressed(sfScanF) && pnjTimer > 0.2f && abs(position.x - positionPNJ.x) <= 20 && abs(position.y - positionPNJ.y) <= 20 && !isTalking)
 		{
 			pnjTimer = 0.0f;
 			isTalking = true;
@@ -89,28 +91,32 @@ void updatePNJ()
 			if (dialog == 0)
 				dialog = 1;
 			sfSound_play(talking_sfx);
-		}			
+			sfSound_setLooping(talking_sfx, sfx_isLooping);
+		}		
 
 		// continue le dialogue une fois qu'il a était initié et le remet à zéro pour pouvoir relancer le dialogue
 		if (sfKeyboard_isScancodePressed(sfScanEnter) && pnjTimer > 0.2f && isTalking)
 		{
 			pnjTimer = 0.0f;
 
+			printf("%d", sfx_isLooping);
 
 			int total = (int)strlen(lines[dialog]);
 			if ((int)(typeTimer * TYPE_SPEED) < total)
 			{
-				typeTimer = total / TYPE_SPEED; 
-				sfSound_pause(talking_sfx);
-				sfSound_setLooping(talking_sfx, false);
+				typeTimer = total / TYPE_SPEED;
+				if (sfx_isLooping)
+					sfSound_pause(talking_sfx);
 			}
 			else
 			{
 				dialog++;
+				sfSound_play(talking_sfx);
 				if (dialog > 4)
 				{
 					dialog = 0;
 					isTalking = false;
+					sfSound_stop(talking_sfx);
 				}
 			}
 		}
