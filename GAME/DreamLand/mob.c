@@ -3,12 +3,12 @@
 
 
 sfTexture* texBoss_idle;
-sfTexture* texBoss_attack;
+sfTexture* texBoss_hurt;
 sfTexture* texBoss_walk;
 sfSprite* spBoss;
 sfIntRect irectBoss = { 0, 0, 64, 64 };
 sfRectangleShape* hbBossRect;
-sfVector2f velocityBoss = { 85.0f, 85.0f };
+sfVector2f velocityBoss = { 80.0f, 80.0f };
 sfFloatRect zoneAgroBoss = { 0, 0, 2500, 1200 };
 sfRectangleShape* hbZonAgroBossRect;
 
@@ -20,23 +20,29 @@ int bossAnimLenght = 0;
 
 
 bool bossHasMoved = false;
-bool boss_attack = false;
+bool bossWasHitPrev = false;
 
 float bossTimer = 0.0f;
+float bossHurtTimer = 0.0f;
+float bossWrath = 0.0f;
+float bossResilience = 3.0f;
+
+
+sfSoundBuffer* bossHurtBuffer; // initialise le son de blessure du boss
+sfSound* bossHurt_sfx;
 
 
 void initsMob()
 {
-
 	positionBoss = (sfVector2f){ 1800.f, 520.0f };
 	texBoss_idle = sfTexture_createFromFile(TEXTURE_PATH"tilesetMob/Vampires_Boss_Idle.png", NULL);
-	texBoss_attack = sfTexture_createFromFile(TEXTURE_PATH"tilesetMob/Vampires_Boss_Attack.png", NULL);
+	texBoss_hurt = sfTexture_createFromFile(TEXTURE_PATH"tilesetMob/Vampires_Boss_Hurt.png", NULL);
 	texBoss_walk = sfTexture_createFromFile(TEXTURE_PATH"tilesetMob/Vampires_Boss_Walk.png", NULL);
 	spBoss = sfSprite_create(texBoss_idle);
 	sfSprite_setTextureRect(spBoss, irectBoss);
 	sfSprite_setPosition(spBoss, positionBoss);
-
-
+	bossHurtBuffer = sfSoundBuffer_createFromFile(SOUND_PATH"SFX/dracula_hit.mp3"); // initialise le son de blessure du boss
+	bossHurt_sfx = sfSound_create(bossHurtBuffer);
 
 	hb_boss = (sfFloatRect){ positionBoss.x + 27, positionBoss.y + 35.0f,10.0f,20.0f };// hitbox du Boss
 	hbBossRect = sfRectangleShape_create();
@@ -61,11 +67,51 @@ void updateMob()
 	sfRectangleShape_setSize(hbBossRect, hb_boss.size);
 
 	if (state == GAME)
-	{
+	{ 
+		printf("%f\n", velocityBoss.x);
+		bossWrath += getDeltaTime(); // + le temps, + le boss accélère 
+		if (bossWrath >= 60.0f)
+		{
+			velocityBoss = (sfVector2f){ 85.0f, 85.0f };
+		}
+		if (bossWrath >= 90.0f)
+		{
+			velocityBoss = (sfVector2f){ 90.0f, 90.0f };
+			bossResilience = 2.5f;
+		}
+		if (bossWrath >= 120.0f)
+		{
+			velocityBoss = (sfVector2f){ 100.0f, 100.0f };
+		}
+		if (bossWrath >= 150.0f)
+		{
+			velocityBoss = (sfVector2f){ 110.0f, 110.0f };
+		}
+		if (bossWrath >= 180.0f)
+		{
+			velocityBoss = (sfVector2f){ 125.0f, 125.0f };
+			bossResilience = 2.0f;
+		}
+
+
 		bossTimer += getDeltaTime();
 		bossAnimtime += getDeltaTime();
 		bossHasMoved = false;
 		sfFloatRect bossfrect = hb_boss;
+
+		if (bossWasHit)
+		{
+			if (!bossWasHitPrev)   // début du hit
+			{
+				bossFrameX = 0;
+				bossAnimtime = 0.0f;
+				bossHurtTimer = 0.0f;
+			}
+			bossHurtTimer += getDeltaTime();
+			if (bossHurtTimer >= bossResilience)   // durée du stun
+				bossWasHit = false;
+		}
+		bossWasHitPrev = bossWasHit;
 
 		/////////////////////////////////////////////////////
 		////                                             ////
@@ -75,13 +121,14 @@ void updateMob()
 
 		
 
-		if(!isTalking)
+		if(!isTalking && !bossWasHit)
 		{
 
 			// déplacement vers le haut
 
-			if (positionBoss.y >= position.y && positionBoss.y > zoneAgroBoss.position.y && !boss_attack && !collisionPlayer_Sprite(hb_boss, hb_pnj, HAUT, velocityBoss) && !collisionPlayer_Sprite(hb_boss, hb_portal, HAUT, velocityBoss))
+			if (positionBoss.y >= position.y && positionBoss.y > zoneAgroBoss.position.y && !collisionPlayer_Sprite(hb_boss, hb_pnj, HAUT, velocityBoss) && !collisionPlayer_Sprite(hb_boss, hb_portal, HAUT, velocityBoss))
 			{
+				bossTimer = 0.0f;
 				if (!collisionMapPlayer(bossfrect, HAUT, velocityBoss))
 				{
 					positionBoss.y -= velocityBoss.y * getDeltaTime();
@@ -94,7 +141,7 @@ void updateMob()
 
 			// déplacement vers le bas
 
-			if (positionBoss.y <= position.y && positionBoss.y < zoneAgroBoss.position.y + zoneAgroBoss.size.y && positionBoss.y < zoneAgroBoss.size.y + zoneAgroBoss.position.y && !boss_attack && !collisionPlayer_Sprite(hb_boss, hb_pnj, BAS, velocityBoss) && !collisionPlayer_Sprite(hb_boss, hb_portal, BAS, velocityBoss))
+			if (positionBoss.y <= position.y && positionBoss.y < zoneAgroBoss.position.y + zoneAgroBoss.size.y && positionBoss.y < zoneAgroBoss.size.y + zoneAgroBoss.position.y && !collisionPlayer_Sprite(hb_boss, hb_pnj, BAS, velocityBoss) && !collisionPlayer_Sprite(hb_boss, hb_portal, BAS, velocityBoss))
 			{
 				if (!collisionMapPlayer(bossfrect, BAS, velocityBoss))
 				{
@@ -108,7 +155,7 @@ void updateMob()
 
 			// déplacement vers la gauche
 
-			if (positionBoss.x >= position.x && positionBoss.x > zoneAgroBoss.position.x && !boss_attack && !collisionPlayer_Sprite(hb_boss, hb_pnj, GAUCHE, velocityBoss) && !collisionPlayer_Sprite(hb_boss, hb_portal, GAUCHE, velocityBoss))
+			if (positionBoss.x >= position.x && positionBoss.x > zoneAgroBoss.position.x && !collisionPlayer_Sprite(hb_boss, hb_pnj, GAUCHE, velocityBoss) && !collisionPlayer_Sprite(hb_boss, hb_portal, GAUCHE, velocityBoss))
 			{
 				if (!collisionMapPlayer(bossfrect, GAUCHE, velocityBoss))
 				{
@@ -122,7 +169,7 @@ void updateMob()
 
 			// déplacement vers la droite
 
-			if (positionBoss.x <= position.x && positionBoss.x < zoneAgroBoss.position.x + zoneAgroBoss.size.x && !boss_attack && !collisionPlayer_Sprite(hb_boss, hb_pnj, DROITE, velocityBoss) && !collisionPlayer_Sprite(hb_boss, hb_portal, DROITE, velocityBoss))
+			if (positionBoss.x <= position.x && positionBoss.x < zoneAgroBoss.position.x + zoneAgroBoss.size.x && !collisionPlayer_Sprite(hb_boss, hb_pnj, DROITE, velocityBoss) && !collisionPlayer_Sprite(hb_boss, hb_portal, DROITE, velocityBoss))
 			{
 				if (!collisionMapPlayer(bossfrect, DROITE, velocityBoss))
 				{
@@ -132,16 +179,6 @@ void updateMob()
 				bossFrameY = DROITE;
 				bossHasMoved = true;
 			}
-
-
-		}
-
-
-		// bouton d'attaque
-		if (sfMouse_isButtonPressed(sfMouseLeft) && !boss_attack && bossAnimtime > 0.09f)
-		{
-			bossFrameX = 0;
-			boss_attack = true;
 		}
 
 
@@ -151,25 +188,7 @@ void updateMob()
 		////                                             ////
 		/////////////////////////////////////////////////////
 
-		if (boss_attack) // animation d'attaque du boss
-		{
-			if (bossAnimtime > 0.1f)
-			{
-				bossFrameX++;
-				irectBoss.position.x = bossFrameX * irectBoss.size.x;
-				irectBoss.position.y = bossFrameY * irectBoss.size.y;
-				sfSprite_setTexture(spBoss, texBoss_attack, NULL); // Récupère le spriteSheet de l'animation d'attaque 
-				sfSprite_setTextureRect(spBoss, irectBoss); // l'applique au rectangle du sprite du joueur
-				if (bossFrameX == 11)
-				{
-					bossFrameX = 0;
-					boss_attack = false; // arrête l'animation d'attaque une fois celle-ci terminer
-				}
-				bossAnimtime = 0.0f;
-			}
-		}
-
-		if (bossAnimtime > 0.15f && !boss_attack) // animation de marche du joueur
+		if (bossAnimtime > 0.15f && !bossWasHit) // animation de marche du joueur
 		{
 			if (!bossHasMoved) // animation idle si le personnage ne bouge pas 
 			{
@@ -197,6 +216,22 @@ void updateMob()
 
 			bossAnimtime = 0.0f;
 		}
+		else if (bossWasHit)
+		{
+			if (sfSound_getStatus(bossHurt_sfx) != sfPlaying)
+				sfSound_play(bossHurt_sfx);
+			if (bossAnimtime > 0.1f)
+			{
+				if (bossFrameX < 3)   
+					bossFrameX++;
+				bossAnimtime = 0.0f;
+			}
+			irectBoss.position.x = bossFrameX * irectBoss.size.x;
+			irectBoss.position.y = bossFrameY * irectBoss.size.y;
+			sfSprite_setTexture(spBoss, texBoss_hurt, NULL);
+			sfSprite_setTextureRect(spBoss, irectBoss);
+		}
+
 
 
 

@@ -20,7 +20,7 @@ extern sfVector2f positionPNJ;
 // texture rituel
 sfTexture* rituelTextureDark;
 sfTexture* rituelTextureLight;
-size_t compteur=0;
+size_t compteur = 0;
 
 
 

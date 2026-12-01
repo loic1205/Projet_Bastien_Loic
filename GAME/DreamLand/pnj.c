@@ -71,7 +71,6 @@ void initPNJ()
 
 void updatePNJ() 
 {
-
 	hb_pnj = (sfFloatRect){ positionPNJ.x + 27, positionPNJ.y + 35.0f,10.0f,20.0f };
 	sfRectangleShape_setPosition(hbPNJRect, hb_pnj.position);
 	sfRectangleShape_setSize(hbPNJRect, hb_pnj.size);
