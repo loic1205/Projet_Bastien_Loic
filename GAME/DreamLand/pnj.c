@@ -67,6 +67,7 @@ void initPNJ()
 	sfSprite_setScale(spDialogue, scaleDialogue);
 	talkingBuffer = sfSoundBuffer_createFromFile(SOUND_PATH"SFX/dialog_pnj.mp3"); // initialise le son du pnj
 	talking_sfx = sfSound_create(talkingBuffer);
+	sfSound_setVolume(talking_sfx, 5.0f);
 }
 
 void updatePNJ() 

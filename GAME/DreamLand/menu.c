@@ -116,6 +116,14 @@ sfRectangleShape* rectangleSM;
 //inits de la fin
 sfText* endingText;
 
+
+
+
+
+
+
+const char* credit[18];
+
 //inits de la mort
 sfText* deathText;
 sfSoundBuffer* bossLaughBuffer; // initialise le son du rire de dracula
@@ -171,7 +179,7 @@ void initMenu()
 
 	gameNameText = sfText_create(fontMenu);
 	sfText_setString(gameNameText, " BLOODY\nBLOODLINE");
-	sfText_setCharacterSize(gameNameText, 100);
+	sfText_setCharacterSize(gameNameText, 200);
 	sfText_scale(gameNameText, scaleTextMenu);
 	sfText_setPosition(gameNameText, (sfVector2f) { 600, 205 });
 
@@ -185,14 +193,14 @@ void initMenu()
 
 	texButtonPM = sfTexture_createFromFile(TEXTURE_PATH"tilesetMenu/ButtonPM.png", NULL);
 	texButtonPressedPM = sfTexture_createFromFile(TEXTURE_PATH"tilesetMenu/ButtonPressedPM.png", NULL);
-	font = sfFont_createFromFile(FONT_PATH"fontMenu.ttf");
+	font = sfFont_createFromFile(FONT_PATH"fontPNJ.ttf");
 	
 	spPlayButtonPM = sfSprite_create(texButtonPM);
 	sfSprite_setTextureRect(spPlayButtonPM, irectButtonPM);
 	sfSprite_setPosition(spPlayButtonPM, (sfVector2f) { 547, 175 });
 	sfSprite_setScale(spPlayButtonPM, (sfVector2f) { 0.25, 0.25 });
 
-	textPlayButtonPM = sfText_create(font);
+	textPlayButtonPM = sfText_create(fontMenu);
 	sfText_setString(textPlayButtonPM, "JOUER");
 	sfText_setPosition(textPlayButtonPM, (sfVector2f){ 592, 182 });
 	sfText_setFillColor(textPlayButtonPM, (sfColor){0, 0, 0, 255});
@@ -206,7 +214,7 @@ void initMenu()
 	sfSprite_setScale(spSettingsButtonPM, (sfVector2f) { 0.25, 0.25 });
 
 
-	textSettingsButtonPM = sfText_create(font);
+	textSettingsButtonPM = sfText_create(fontMenu);
 	sfText_setString(textSettingsButtonPM, "PARAMETRE");
 	sfText_setPosition(textSettingsButtonPM, (sfVector2f) { 570, 272 });
 	sfText_setFillColor(textSettingsButtonPM, (sfColor) { 0, 0, 0, 255 });
@@ -219,7 +227,7 @@ void initMenu()
 	sfSprite_setPosition(spMenuButtonPM, (sfVector2f) { 547, 345});
 	sfSprite_setScale(spMenuButtonPM, (sfVector2f) { 0.25, 0.25 });
 
-	textMenuButtonPM = sfText_create(font);
+	textMenuButtonPM = sfText_create(fontMenu);
 	sfText_setString(textMenuButtonPM, "MENU");
 	sfText_setPosition(textMenuButtonPM, (sfVector2f) { 597, 352 });
 	sfText_setFillColor(textMenuButtonPM, (sfColor) { 0, 0, 0, 255 });
@@ -232,7 +240,7 @@ void initMenu()
 	sfSprite_setPosition(spLeaveButtonPM, (sfVector2f) { 547, 430 });
 	sfSprite_setScale(spLeaveButtonPM, (sfVector2f) { 0.25, 0.25 });
 
-	textLeaveButtonPM = sfText_create(font);
+	textLeaveButtonPM = sfText_create(fontMenu);
 	sfText_setString(textLeaveButtonPM, "QUITTER");
 	sfText_setPosition(textLeaveButtonPM, (sfVector2f) { 578, 437 });
 	sfText_setFillColor(textLeaveButtonPM, (sfColor) { 0, 0, 0, 255 });
@@ -272,28 +280,28 @@ void initMenu()
 
 
 
-	textSettingsButtonSM = sfText_create(font);
+	textSettingsButtonSM = sfText_create(fontMenu);
 	sfText_setString(textSettingsButtonSM, "MENU");
 	sfText_setPosition(textSettingsButtonSM, (sfVector2f) { 597, 437 });
 	sfText_setFillColor(textSettingsButtonSM, (sfColor) { 0, 0, 0, 255 });
 
-	textSoundSM = sfText_create(font);
+	textSoundSM = sfText_create(fontMenu);
 	sfText_setString(textSoundSM, "SOUNDS");
 	sfText_setPosition(textSoundSM, (sfVector2f) {585, 150});
 	sfText_setFillColor(textSoundSM, (sfColor) { 0, 0, 0, 255 });
 
-	textGeneralSoundSM = sfText_create(font);
+	textGeneralSoundSM = sfText_create(fontMenu);
 	sfText_setString(textGeneralSoundSM, "GENERAL");
 	sfText_setPosition(textGeneralSoundSM, (sfVector2f) { 550, 200});
 	sfText_setFillColor(textGeneralSoundSM, (sfColor) { 0, 0, 0, 255 });
 
-	textSfxSoundSM = sfText_create(font);
+	textSfxSoundSM = sfText_create(fontMenu);
 	sfText_setString(textSfxSoundSM, "SFX");
 	sfText_setPosition(textSfxSoundSM, (sfVector2f) { 525, 250});
 	sfText_setFillColor(textSfxSoundSM, (sfColor) { 0, 0, 0, 255 });
 
 
-	textMusicSoundSM = sfText_create(font);
+	textMusicSoundSM = sfText_create(fontMenu);
 	sfText_setString(textMusicSoundSM, "MUSIC");
 	sfText_setPosition(textMusicSoundSM, (sfVector2f) { 650, 250});
 	sfText_setFillColor(textMusicSoundSM, (sfColor) { 0, 0, 0, 255 });
@@ -303,17 +311,39 @@ void initMenu()
 	sfRectangleShape_setPosition(rectangleSM, (sfVector2f){485.0f, 192.0f});
 	sfRectangleShape_setSize(rectangleSM, (sfVector2f) { 300.0f, 1.0f });
 
-	//inits ending
+
+
 	endingText = sfText_create(font);
-	sfText_setString(endingText, "Merci d avoir jouer a BLOODY BLOODLINE\n\n   ceci est la fin de la version alpha\n\n\n\n				CREDIT\n	_______________________________\n\n			Developer par :\n		- Begue Loic\n		- Bourret Colomban Bastien");
-	sfText_setPosition(endingText, (sfVector2f){350, 100});
+
+	
+
+	credit[0] = "Merci d\x27" "avoir jou\xE8 \xE2 BLOODY BLOODLINE";
+	credit[1] = "";
+	credit[2] = "  ceci est la fin de la version alpha";
+	credit[3] = "";
+	credit[4] = "";
+	credit[5] = "";
+	credit[6] = "				CR\xC8" "DIT";
+	credit[7] = "	_______________________________";
+	credit[8] = "";
+	credit[9] = "			D\xE8veloppeurs :";
+	credit[10] = "		- Begue Loic";
+	credit[11] = "		- Bourret Colomban Bastien";
+	credit[12] = "";
+	credit[13] = "			Formateur :";
+	credit[14] = "		- S\xE8" "bastien Fourni\xE9re";
+	credit[15] = "";
+	credit[16] = "			Directeur :";
+	credit[17] = "		- K\xE8vin Vivier";
+
 
 	//inits death
 	deathText = sfText_create(font);
-	sfText_setString(deathText, "\n\n\n\n\n		   DRACULA VOUS A ATTRAPE\n\n  VOUS AVEZ ECHOUE A CONTRECARRER SES PLANS");
+	sfText_setString(deathText, "\n\n\n\n\n		   DRACULA VOUS A ATTRAP\xC8 \n\n  VOUS AVEZ ECHOU\xC8 \xC2 CONTRECARRER SES PLANS");
 	sfText_setPosition(deathText, (sfVector2f) { 250, 100 });
 	bossLaughBuffer = sfSoundBuffer_createFromFile(SOUND_PATH"SFX/boss_laugh.mp3"); // initialise le son du pnj
 	bossLaugh_sfx = sfSound_create(bossLaughBuffer);
+	sfSound_setVolume(bossLaugh_sfx, 5.0f);
 }
 
 
@@ -776,7 +806,16 @@ void displayEnd(sfRenderWindow* _window)
 {
 
 	sfRenderWindow_drawSprite(_window, spBackground_MenuWindow, NULL);
-	sfRenderWindow_drawText(_window, endingText, NULL);
+
+
+	for (int i = 0; i < 18; i++)
+	{
+
+		sfText_setString(endingText, credit[i]);
+		sfText_setPosition(endingText, (sfVector2f) { 330.0f, 30.0f + 30.0 * i });
+		sfRenderWindow_drawText(_window, endingText, NULL);
+	}
+	
 
 }
 
