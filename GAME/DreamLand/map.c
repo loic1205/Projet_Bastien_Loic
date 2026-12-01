@@ -205,9 +205,12 @@ void updateMap(sfRenderWindow* _window)
 		{
 			sfSoundBuffer* rituelBuffer = sfSoundBuffer_createFromFile(SOUND_PATH"SFX/rituel_1-3.mp3"); // initialise le son des rituels
 			sfSound* rituel_sfx = sfSound_create(rituelBuffer);
+			sfSound_setVolume(rituel_sfx, 10.0f);
 
 			sfSoundBuffer* last_rituelBuffer = sfSoundBuffer_createFromFile(SOUND_PATH"SFX/last_rituel.mp3"); // initialise le son du dernier rituel
 			sfSound* last_rituel_sfx = sfSound_create(last_rituelBuffer);
+			sfSound_setVolume(last_rituel_sfx, 10.0f);
+
 
 			// interaction rituel
 			for (int i = 0; i < 4; i++)

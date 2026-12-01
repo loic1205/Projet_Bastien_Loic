@@ -11,7 +11,7 @@ void initMusic()
 {
 	musiqueMenu = sfMusic_createFromFile(SOUND_PATH"music/musicMenu.mp3");
 	sfMusic_setLooping(musiqueMenu, true);
-	sfMusic_setVolume(musiqueMenu, 10.0f);
+	sfMusic_setVolume(musiqueMenu, 4.0f);
 
 
 	musiqueGame = sfMusic_createFromFile(SOUND_PATH"music/musicGame.mp3");

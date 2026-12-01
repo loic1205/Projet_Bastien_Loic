@@ -50,6 +50,7 @@ void initPlayer()
 	sfRectangleShape_setOutlineThickness(hb_attackPlayer, 0.5f);
 	playerAttackBuffer = sfSoundBuffer_createFromFile(SOUND_PATH"SFX/player_attack.mp3"); // initialise le son de l'attaque du joueur
 	playerAttack_sfx = sfSound_create(playerAttackBuffer);
+	sfSound_setVolume(playerAttack_sfx, 5.0f);
 
 
 	player_Gmode = false;
