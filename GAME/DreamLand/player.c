@@ -99,7 +99,6 @@ void updatePlayer()
 		if (sfKeyboard_isScancodePressed(sfScanSpace) && sfKeyboard_isScancodePressed(sfScanLControl) && keyTime > 0.2f && !player_Gmode)
 		{
 			player_Gmode = true;
-			printf("on\n");
 			velocity = (sfVector2f){ 300.0f, 300.0f };
 			sfSprite_setTexture(spPlayer, texPlayer_fly, NULL);
 			keyTime = 0.0f;
@@ -108,7 +107,6 @@ void updatePlayer()
 		if (sfKeyboard_isScancodePressed(sfScanSpace) && sfKeyboard_isScancodePressed(sfScanLControl) && keyTime > 0.2f && player_Gmode)
 		{
 			player_Gmode = false;
-			printf("off\n");
 			hb_Player = (sfFloatRect){ position.x + 25.0f,position.y + 37.5f,12.5f,10.0f };
 			velocity = (sfVector2f){ 80.0f,80.0f };
 			sfSprite_setTexture(spPlayer, texPlayer, NULL);

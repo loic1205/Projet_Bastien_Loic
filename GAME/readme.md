@@ -85,9 +85,3 @@ intangibilité et vitesse accrue :
 
 * ctrl gauche + espace
 
-
-
-enlever l'intangibilité et la vitesse accrue :
-
-* ctrl droit + espace
-

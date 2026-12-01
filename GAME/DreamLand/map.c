@@ -398,28 +398,24 @@ void updateMap(sfRenderWindow* _window)
 		{
 			posEditorView.y -= 0.4f;
 			sfView_setCenter(editorView, posEditorView);
-			printf("posEditorView.y = %f\n", posEditorView.y);
 		}
 
 		if (sfKeyboard_isScancodePressed(sfScanDown) && posEditorView.y - sfView_getSize(editorView).y / 2 < (HEIGHT_WINDOW_GAME/2))
 		{
 			posEditorView.y += 0.4f;
 			sfView_setCenter(editorView, posEditorView);
-			printf("posEditorView.y = %f\n", posEditorView.y);
 		}
 
 		if (sfKeyboard_isScancodePressed(sfScanRight) && posEditorView.x - sfView_getSize(editorView).x / 2 < (WIDTH_WINDOW_GAME/2))
 		{
 			posEditorView.x += 0.4f;
 			sfView_setCenter(editorView, posEditorView);
-			printf("posEditorView.x = %f\n", posEditorView.x);
 		}
 
 		if (sfKeyboard_isScancodePressed(sfScanLeft) && posEditorView.x + sfView_getSize(editorView).x / 2 > WIDTH_WINDOW_GAME/2)
 		{
 			posEditorView.x -= 0.4f;
 			sfView_setCenter(editorView, posEditorView);
-			printf("posEditorView.x = %f\n", posEditorView.x);
 		}
 
 		/////////////////////////////////////////////////////
