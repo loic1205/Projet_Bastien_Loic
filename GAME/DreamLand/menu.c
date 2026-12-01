@@ -117,8 +117,10 @@ sfRectangleShape* rectangleSM;
 sfText* endingText;
 
 //inits de la mort
-
 sfText* deathText;
+sfSoundBuffer* bossLaughBuffer; // initialise le son du rire de dracula
+sfSound* bossLaugh_sfx;
+bool wasPlayed;
 
 
 float butonPressedTimer = 0.0f;
@@ -310,7 +312,8 @@ void initMenu()
 	deathText = sfText_create(font);
 	sfText_setString(deathText, "\n\n\n\n\n		   DRACULA VOUS A ATTRAPE\n\n  VOUS AVEZ ECHOUE A CONTRECARRER SES PLANS");
 	sfText_setPosition(deathText, (sfVector2f) { 250, 100 });
-
+	bossLaughBuffer = sfSoundBuffer_createFromFile(SOUND_PATH"SFX/boss_laugh.mp3"); // initialise le son du pnj
+	bossLaugh_sfx = sfSound_create(bossLaughBuffer);
 }
 
 
@@ -780,7 +783,11 @@ void displayEnd(sfRenderWindow* _window)
 
 void displayDeathScreen(sfRenderWindow* _window)
 {
-
+	if(sfSound_getStatus(bossLaugh_sfx) != sfPlaying && !wasPlayed)
+	{
+		sfSound_play(bossLaugh_sfx);
+		wasPlayed = true;
+	}
 	sfRenderWindow_drawSprite(_window, spBackground_MenuWindow, NULL);
 	sfRenderWindow_drawText(_window, deathText, NULL);
 

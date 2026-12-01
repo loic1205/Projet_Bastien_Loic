@@ -48,7 +48,7 @@ void initPNJ()
 	sfSprite_setPosition(spPNJ, positionPNJ);
 
 
-	hb_pnj = (sfFloatRect){ positionPNJ.x + 27, positionPNJ.y + 35.0f,10.0f,20.0f };// hitbox du PNJ
+	hb_pnj = (sfFloatRect){ positionPNJ.x + 15.0f, positionPNJ.y + 35.0f,32.0f,15.0f };// hitbox du PNJ
 	hbPNJRect = sfRectangleShape_create(); 
 	sfRectangleShape_setFillColor(hbPNJRect, sfTransparent);
 	sfRectangleShape_setOutlineColor(hbPNJRect, sfRed);
@@ -71,8 +71,6 @@ void initPNJ()
 
 void updatePNJ() 
 {
-
-	hb_pnj = (sfFloatRect){ positionPNJ.x + 27, positionPNJ.y + 35.0f,10.0f,20.0f };
 	sfRectangleShape_setPosition(hbPNJRect, hb_pnj.position);
 	sfRectangleShape_setSize(hbPNJRect, hb_pnj.size);
 

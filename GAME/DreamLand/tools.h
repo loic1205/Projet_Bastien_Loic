@@ -30,6 +30,7 @@ bool player_Gmode;
 bool debugMode;
 bool endGame;
 bool reset;
+bool bossWasHit;
 
 typedef enum { BAS, HAUT, GAUCHE, DROITE }Direction;
 typedef enum { MENU, GAME, EDITOR, PAUSE_MENU, SETTINGS, END, DEATH }State;
@@ -59,6 +60,7 @@ sfFloatRect hb_Player;
 sfFloatRect hb_portal;
 sfFloatRect hb_pnj;
 sfFloatRect hb_boss;
+sfFloatRect irectPlayerAttack;
 
 void initTools();
 void restartClock();
