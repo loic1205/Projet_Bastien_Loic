@@ -80,7 +80,15 @@ void updatePNJ()
 	if (state == GAME)
 	{
 		pnjTimer += getDeltaTime();
-
+		// arrête le sfx du dialog selon la longueur du text
+		if (dialog == 1 && pnjTimer > 3.55f)
+			sfSound_pause(talking_sfx);
+		if (dialog == 2 && pnjTimer > 2.8f)
+			sfSound_pause(talking_sfx);
+		if (dialog == 3 && pnjTimer > 2.55f)
+			sfSound_pause(talking_sfx);
+		if (dialog == 4 && pnjTimer > 3.25f)
+			sfSound_pause(talking_sfx);
 		// interactions avec le pnj pour initier le dialogue
 		if (sfKeyboard_isScancodePressed(sfScanF) && pnjTimer > 0.2f && abs(position.x - positionPNJ.x) <= 20 && abs(position.y - positionPNJ.y) <= 20 && !isTalking)
 		{
@@ -97,8 +105,6 @@ void updatePNJ()
 		if (sfKeyboard_isScancodePressed(sfScanEnter) && pnjTimer > 0.2f && isTalking)
 		{
 			pnjTimer = 0.0f;
-
-			printf("%d", sfx_isLooping);
 
 			int total = (int)strlen(lines[dialog]);
 			if ((int)(typeTimer * TYPE_SPEED) < total)

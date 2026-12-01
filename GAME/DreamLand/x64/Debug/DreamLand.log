@@ -1,8 +1,7 @@
-﻿  mob.c
-C:\Users\Loïc\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\mob.c(198,47): warning C4047: 'fonction' : les niveaux d'indirection de 'bool' et de 'void *' sont différents
-C:\Users\Loïc\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\mob.c(198,47): warning C4024: 'sfSprite_setTexture' : types différents pour le paramètre formel et réel 3
-C:\Users\Loïc\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\mob.c(209,47): warning C4047: 'fonction' : les niveaux d'indirection de 'bool' et de 'void *' sont différents
-C:\Users\Loïc\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\mob.c(209,47): warning C4024: 'sfSprite_setTexture' : types différents pour le paramètre formel et réel 3
-C:\Users\Loïc\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\mob.c(231,46): warning C4047: 'fonction' : les niveaux d'indirection de 'bool' et de 'void *' sont différents
-C:\Users\Loïc\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\mob.c(231,46): warning C4024: 'sfSprite_setTexture' : types différents pour le paramètre formel et réel 3
-  DreamLand.vcxproj -> C:\Users\Loïc\Documents\GitHub\Projet_Bastien_Loic\GAME\Debug\DreamLand.exe
+﻿  pnj.c
+C:\Users\l.begue\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\pnj.c(11,26): warning C4305: 'initialisation' : troncation de 'double' à 'float'
+C:\Users\l.begue\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\pnj.c(11,31): warning C4305: 'initialisation' : troncation de 'double' à 'float'
+C:\Users\l.begue\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\pnj.c(16,37): warning C4305: 'initialisation' : troncation de 'double' à 'float'
+C:\Users\l.begue\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\pnj.c(93,82): warning C4244: 'fonction' : conversion de 'float' en 'int', perte possible de données
+C:\Users\l.begue\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\pnj.c(93,123): warning C4244: 'fonction' : conversion de 'float' en 'int', perte possible de données
+  DreamLand.vcxproj -> C:\Users\l.begue\Documents\GitHub\Projet_Bastien_Loic\GAME\Debug\DreamLand.exe
