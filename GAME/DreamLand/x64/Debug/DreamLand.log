@@ -1,2 +1,15 @@
-﻿  main.c
+﻿  player.c
+C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\player.c(104,49): warning C4047: 'function': 'bool' differs in levels of indirection from 'void *'
+C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\player.c(104,49): warning C4024: 'sfSprite_setTexture': different types for formal and actual parameter 3
+C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\player.c(114,45): warning C4047: 'function': 'bool' differs in levels of indirection from 'void *'
+C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\player.c(114,45): warning C4024: 'sfSprite_setTexture': different types for formal and actual parameter 3
+C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\player.c(244,53): warning C4047: 'function': 'bool' differs in levels of indirection from 'void *'
+C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\player.c(244,53): warning C4024: 'sfSprite_setTexture': different types for formal and actual parameter 3
+C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\player.c(262,51): warning C4047: 'function': 'bool' differs in levels of indirection from 'void *'
+C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\player.c(262,51): warning C4024: 'sfSprite_setTexture': different types for formal and actual parameter 3
+C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\player.c(273,46): warning C4047: 'function': 'bool' differs in levels of indirection from 'void *'
+C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\player.c(273,46): warning C4024: 'sfSprite_setTexture': different types for formal and actual parameter 3
+C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\player.c(285,50): warning C4047: 'function': 'bool' differs in levels of indirection from 'void *'
+C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\player.c(285,50): warning C4024: 'sfSprite_setTexture': different types for formal and actual parameter 3
+C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\DreamLand\player.c(322,3): warning C4013: 'displayDeathScreen' undefined; assuming extern returning int
   DreamLand.vcxproj -> C:\Users\b.bourret\Documents\GitHub\Projet_Bastien_Loic\GAME\Debug\DreamLand.exe

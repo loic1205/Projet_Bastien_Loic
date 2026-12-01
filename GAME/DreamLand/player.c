@@ -10,6 +10,7 @@ sfTexture* texPlayer_attack;
 
 
 float animtime = 0.0f;
+float keyTime = 0.0f;
 int frameX = 0;
 int frameY = 0;
 int animLenght = 0;
@@ -67,11 +68,14 @@ void initPlayer()
 void updatePlayer()
 {
 	if (state == PAUSE_MENU)
+	{
 		animtime = 0.0f;
+		keyTime = 0.0f;
+	}
 	if (state == GAME)
 	{
 		animtime += getDeltaTime();
-
+		keyTime += getDeltaTime();
 
 		// place le joueur sur la map (sprite du joueur, position du joueur)
 		sfSprite_setPosition(spPlayer, position);
@@ -91,21 +95,24 @@ void updatePlayer()
 		hasMoved = false;
 		sfFloatRect playerfrect = hb_Player; // récupère les dimensions du sprite du joueur avec ses coordonnées
 
-
 		// mod de débug (impact les collisions, la hitbox et la vitesse du joueur
-		if (sfKeyboard_isScancodePressed(sfScanSpace) && sfKeyboard_isScancodePressed(sfScanLControl) && animtime > 0.1f && !player_Gmode)
+		if (sfKeyboard_isScancodePressed(sfScanSpace) && sfKeyboard_isScancodePressed(sfScanLControl) && keyTime > 0.2f && !player_Gmode)
 		{
 			player_Gmode = true;
+			printf("on\n");
 			velocity = (sfVector2f){ 300.0f, 300.0f };
 			sfSprite_setTexture(spPlayer, texPlayer_fly, NULL);
+			keyTime = 0.0f;
 		}
 		// enlever le mod débug ( reset les variables impactées par le Gmode )
-		if (sfKeyboard_isScancodePressed(sfScanSpace) && sfKeyboard_isScancodePressed(sfScanRControl) && animtime > 0.1f && player_Gmode)
+		if (sfKeyboard_isScancodePressed(sfScanSpace) && sfKeyboard_isScancodePressed(sfScanLControl) && keyTime > 0.2f && player_Gmode)
 		{
 			player_Gmode = false;
+			printf("off\n");
 			hb_Player = (sfFloatRect){ position.x + 25.0f,position.y + 37.5f,12.5f,10.0f };
 			velocity = (sfVector2f){ 80.0f,80.0f };
 			sfSprite_setTexture(spPlayer, texPlayer, NULL);
+			keyTime = 0.0f;
 		}
 
 		/////////////////////////////////////////////////////

@@ -67,7 +67,6 @@ void updateMob()
 
 	if (state == GAME)
 	{ 
-		printf("%f\n", velocityBoss.x);
 		bossWrath += getDeltaTime(); // + le temps, + le boss accélère 
 		if (bossWrath >= 60.0f)
 		{
