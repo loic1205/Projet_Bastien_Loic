@@ -34,7 +34,7 @@ sfSound* playerAttack_sfx;
 void initPlayer()
 {
 	position = (sfVector2f){ 50.0f, 50.0f };
-	hb_Player = (sfFloatRect){ position.x+20.0f,position.y + 40.0f,25.0f,10.0f };
+	hb_Player = (sfFloatRect){ position.x + 25.0f,position.y + 37.5f,12.5f,10.0f };
 	hbPlayerRect = sfRectangleShape_create();
 	sfRectangleShape_setFillColor(hbPlayerRect, sfTransparent);
 	sfRectangleShape_setOutlineColor(hbPlayerRect, sfRed);
@@ -75,7 +75,9 @@ void updatePlayer()
 
 		// place le joueur sur la map (sprite du joueur, position du joueur)
 		sfSprite_setPosition(spPlayer, position);
-		hb_Player = (sfFloatRect){ position.x + 19.0f,position.y + 40.0f,25.0f,10.0f };
+
+
+
 		sfRectangleShape_setPosition(hbPlayerRect, hb_Player.position);
 		sfRectangleShape_setSize(hbPlayerRect, hb_Player.size);
 
@@ -101,7 +103,7 @@ void updatePlayer()
 		if (sfKeyboard_isScancodePressed(sfScanSpace) && sfKeyboard_isScancodePressed(sfScanRControl) && animtime > 0.1f && player_Gmode)
 		{
 			player_Gmode = false;
-			hb_Player = (sfFloatRect){ (sfSprite_getPosition(spPlayer).x + 20.0f),(sfSprite_getPosition(spPlayer).y + 40.0f),25.0f,10.0f };
+			hb_Player = (sfFloatRect){ position.x + 25.0f,position.y + 37.5f,12.5f,10.0f };
 			velocity = (sfVector2f){ 80.0f,80.0f };
 			sfSprite_setTexture(spPlayer, texPlayer, NULL);
 		}
@@ -200,7 +202,7 @@ void updatePlayer()
 
 
 		// bouton d'attaque
-		if (sfMouse_isButtonPressed(sfMouseLeft) && !player_attack && animtime > 0.09f)
+		if (sfMouse_isButtonPressed(sfMouseLeft) && !player_attack && sfSound_getStatus(playerAttack_sfx) != sfPlaying && animtime > 0.09f)
 		{
 			// initialise irectPlayer dans la boucle d'attaque pour utiliser les collisions
 			irectPlayerAttack.position = sfRectangleShape_getPosition(hb_attackPlayer);
@@ -286,11 +288,11 @@ void updatePlayer()
 		playerfrect = sfSprite_getGlobalBounds(spPlayer);
 	}
 
-	//if (!player_Gmode && (collisionPlayer_Sprite(hb_boss, hb_Player, HAUT, velocity) 
-	//	|| collisionPlayer_Sprite(hb_boss, hb_Player, BAS, velocity) 
-	//	|| collisionPlayer_Sprite(hb_boss, hb_Player, GAUCHE, velocity) 
-	//	|| collisionPlayer_Sprite(hb_boss, hb_Player, DROITE, velocity)))
-	//	state = DEATH;
+	if (!player_Gmode && !bossWasHit && (collisionPlayer_Sprite(hb_boss, hb_Player, HAUT, velocity) 
+		|| collisionPlayer_Sprite(hb_boss, hb_Player, BAS, velocity) 
+		|| collisionPlayer_Sprite(hb_boss, hb_Player, GAUCHE, velocity) 
+		|| collisionPlayer_Sprite(hb_boss, hb_Player, DROITE, velocity)))
+		state = DEATH;
 
 	
 

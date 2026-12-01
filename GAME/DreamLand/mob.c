@@ -8,7 +8,7 @@ sfTexture* texBoss_walk;
 sfSprite* spBoss;
 sfIntRect irectBoss = { 0, 0, 64, 64 };
 sfRectangleShape* hbBossRect;
-sfVector2f velocityBoss = { 80.0f, 80.0f };
+sfVector2f velocityBoss;
 sfFloatRect zoneAgroBoss = { 0, 0, 2500, 1200 };
 sfRectangleShape* hbZonAgroBossRect;
 
@@ -44,7 +44,7 @@ void initsMob()
 	bossHurtBuffer = sfSoundBuffer_createFromFile(SOUND_PATH"SFX/dracula_hit.mp3"); // initialise le son de blessure du boss
 	bossHurt_sfx = sfSound_create(bossHurtBuffer);
 
-	hb_boss = (sfFloatRect){ positionBoss.x + 27, positionBoss.y + 35.0f,10.0f,20.0f };// hitbox du Boss
+	hb_boss = (sfFloatRect){ positionBoss.x + 17.5f, positionBoss.y + 35.0f,25.0f,15.0f };// hitbox du Boss
 	hbBossRect = sfRectangleShape_create();
 	sfRectangleShape_setFillColor(hbBossRect, sfTransparent);
 	sfRectangleShape_setOutlineColor(hbBossRect, sfRed);
@@ -57,12 +57,11 @@ void initsMob()
 	sfRectangleShape_setOutlineColor(hbZonAgroBossRect, sfRed);
 	sfRectangleShape_setOutlineThickness(hbZonAgroBossRect, 0.5f);
 	
-
+	velocityBoss = (sfVector2f){ 80.0f, 80.0f };
 }
 
 void updateMob()
 {
-	hb_boss = (sfFloatRect){ positionBoss.x + 27, positionBoss.y + 35.0f,10.0f,20.0f };
 	sfRectangleShape_setPosition(hbBossRect, hb_boss.position);
 	sfRectangleShape_setSize(hbBossRect, hb_boss.size);
 

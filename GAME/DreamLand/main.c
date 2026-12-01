@@ -280,11 +280,6 @@ int main()
 	}
 
 
-	for (int i = 0; i < 4; i++)
-		printf("rituel:%d  x:%d y:%d\n", i, sfSprite_getPosition(rituel[i].sprite).x, sfSprite_getPosition(rituel[i].sprite).y);
-
-	printf("portail  x:%d y:%d\n", sfSprite_getPosition(spPortal).x, sfSprite_getPosition(spPortal).y);
-
 	//////////////////////////
 	//		   Save		    //
 	//////////////////////////
